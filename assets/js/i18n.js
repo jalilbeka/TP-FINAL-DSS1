@@ -132,6 +132,7 @@ const translations = {
     'results.calculate': 'Calculate Results',
     'results.score_breakdown': 'Score Breakdown',
     'results.weighted_score': 'Weighted Score',
+    'results.export_report': 'Print Orientation Dossier',
 
     /* Common */
     'common.save': 'Save',
@@ -302,6 +303,7 @@ const translations = {
     'results.calculate': 'Calculer les Résultats',
     'results.score_breakdown': 'Détail des Scores',
     'results.weighted_score': 'Score Pondéré',
+    'results.export_report': "Imprimer le Dossier d'Orientation",
 
     /* Common */
     'common.save': 'Enregistrer',
