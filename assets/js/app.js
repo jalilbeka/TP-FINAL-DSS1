@@ -38,6 +38,7 @@ const app = (() => {
     grid: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>`,
     clipboard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>`,
     star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+    printer: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>`,
   };
 
   function icon(name, size = 16) {
@@ -874,6 +875,10 @@ const app = (() => {
     panel.innerHTML = `
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <h2 class="text-2xl font-semibold" data-i18n="results.title">${i18n.t('results.title')}</h2>
+        <button data-action="export-dossier" class="inline-flex items-center gap-2 px-4 py-2 bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white rounded-lg text-sm font-medium transition-colors shadow-sm">
+          ${icon('printer', 16)}
+          <span data-i18n="results.export_report">${i18n.t('results.export_report')}</span>
+        </button>
       </div>
 
       ${
@@ -1374,6 +1379,16 @@ const app = (() => {
             break;
           }
           saveEvaluations(studentId, evals);
+          break;
+        }
+
+        case 'export-dossier': {
+          const sid = document.getElementById('results-student-select')?.value || window.auth.getUser()?.id;
+          if (!sid) {
+            showToast(i18n.t('results.no_data'), 'warning');
+            break;
+          }
+          window.open(`api/report.php?student_id=${sid}&format=html`, '_blank');
           break;
         }
 
