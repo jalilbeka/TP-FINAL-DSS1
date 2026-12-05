@@ -54,10 +54,15 @@ const app = (() => {
      API Helper
   ---------------------------------------------------------- */
   async function api(endpoint, method = 'GET', data = null) {
+    const controller = new AbortController();
+    const timeoutMs = endpoint.startsWith('chat.php') ? 30000 : 12000;
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
     const options = {
       method,
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       credentials: 'same-origin',
+      signal: controller.signal,
     };
 
     if (data && (method === 'POST' || method === 'PUT' || method === 'PATCH')) {
@@ -75,8 +80,15 @@ const app = (() => {
       }
       return json;
     } catch (err) {
+      if (err.name === 'AbortError') {
+        const timeoutErr = new Error('Request timed out. Please check Apache/MySQL and try again.');
+        timeoutErr.status = 408;
+        throw timeoutErr;
+      }
       console.warn(`API error [${endpoint}]:`, err.message);
       throw err;
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -140,10 +152,15 @@ const app = (() => {
   }
 
   function updateThemeIcon() {
-    const btn = document.getElementById('btn-theme');
-    if (!btn) return;
     const isDark = document.documentElement.classList.contains('dark');
-    btn.innerHTML = isDark ? icon('sun', 20) : icon('moon', 20);
+    const btn = document.getElementById('btn-theme');
+    if (btn) {
+      btn.innerHTML = isDark ? icon('sun', 20) : icon('moon', 20);
+    }
+    const spThemeIcon = document.getElementById('sp-theme-icon');
+    if (spThemeIcon) {
+      spThemeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    }
   }
 
   /* ----------------------------------------------------------
@@ -160,7 +177,9 @@ const app = (() => {
     i18n.setLanguage(next);
     updateLangButtons();
     refreshLocalizedLabels();
-    renderActiveTab();
+    if (window.auth.isLoggedIn()) {
+      renderActiveTab();
+    }
   }
 
   function updateLangButtons() {
@@ -172,12 +191,10 @@ const app = (() => {
     if (btnFr) btnFr.classList.toggle('text-[var(--accent-primary)]', lang === 'fr');
     if (btnFr) btnFr.classList.toggle('font-bold', lang === 'fr');
 
-    const authBtnEn = document.getElementById('auth-lang-en');
-    const authBtnFr = document.getElementById('auth-lang-fr');
-    if (authBtnEn) authBtnEn.classList.toggle('text-[var(--accent-primary)]', lang === 'en');
-    if (authBtnEn) authBtnEn.classList.toggle('font-bold', lang === 'en');
-    if (authBtnFr) authBtnFr.classList.toggle('text-[var(--accent-primary)]', lang === 'fr');
-    if (authBtnFr) authBtnFr.classList.toggle('font-bold', lang === 'fr');
+    const spLang = document.getElementById('sp-lang');
+    if (spLang) {
+      spLang.textContent = lang === 'en' ? 'EN | FR' : 'FR | EN';
+    }
   }
 
   /* ----------------------------------------------------------
@@ -2024,30 +2041,24 @@ const app = (() => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    // Theme toggle
+    // Theme toggle (Dashboard + Stitch landing header)
     document.getElementById('btn-theme')?.addEventListener('click', toggleTheme);
+    document.getElementById('sp-theme-btn')?.addEventListener('click', toggleTheme);
 
-    // Language toggle
+    // Language toggle (Dashboard + Stitch landing header)
     document.getElementById('lang-en')?.addEventListener('click', () => {
       i18n.setLanguage('en');
       updateLangButtons();
       refreshLocalizedLabels();
-      renderActiveTab();
+      if (window.auth.isLoggedIn()) renderActiveTab();
     });
     document.getElementById('lang-fr')?.addEventListener('click', () => {
       i18n.setLanguage('fr');
       updateLangButtons();
       refreshLocalizedLabels();
-      renderActiveTab();
+      if (window.auth.isLoggedIn()) renderActiveTab();
     });
-    document.getElementById('auth-lang-en')?.addEventListener('click', () => {
-      i18n.setLanguage('en');
-      updateLangButtons();
-    });
-    document.getElementById('auth-lang-fr')?.addEventListener('click', () => {
-      i18n.setLanguage('fr');
-      updateLangButtons();
-    });
+    document.getElementById('sp-lang-btn')?.addEventListener('click', toggleLanguage);
 
     // Check session
     window.auth.checkSession();

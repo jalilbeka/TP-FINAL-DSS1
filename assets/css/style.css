@@ -878,13 +878,15 @@ textarea:focus-visible {
   position: fixed;
   right: 20px;
   bottom: 84px;
+  z-index: 95;
+  isolation: isolate;
   width: 380px;
   max-width: calc(100vw - 24px);
   height: 500px;
   max-height: calc(100dvh - 110px);
   display: flex;
   flex-direction: column;
-  background: var(--bg-secondary);
+  background-color: var(--bg-secondary);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-lg);

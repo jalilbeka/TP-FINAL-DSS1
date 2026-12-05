@@ -1,222 +1,322 @@
-# Decision Support System for University Specialization Selection
-**University of Guelma — Department of Computer Science**  
-**Module:** Decision Support Systems (DSS)  
-**Final Practical Project (3rd Year ISIL - Academic Year 2025/2026)**
+<div align="center">
+
+<!-- Custom SVG Hero Crest -->
+<img src="assets/images/crest.svg" alt="DSS University WSM Decision Compass" width="72" height="72" />
+
+# DSS University — Specialization Decision Support System
+
+**Multi-Criteria Academic Orientation & Track Selection Platform (`P1`–`P4`)**  
+*University 8 Mai 1945 Guelma · Department of Computer Science · 3rd Year ISIL (2025/2026)*
+
+[![PHP 8.x](https://img.shields.io/badge/PHP-8.x%20PDO-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
+[![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS%20v3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Chart.js](https://img.shields.io/badge/Chart.js-4.4.0-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white)](https://www.chartjs.org/)
+[![WSM Engine](https://img.shields.io/badge/Model-Weighted%20Sum%20(WSM)-6366F1?style=for-the-badge)](./models/WSMModel.php)
+[![Gemini AI](https://img.shields.io/badge/AI%20Assistant-Gemini%20API-E5A93B?style=for-the-badge&logo=googlegemini&logoColor=white)](./api/chat.php)
+[![Bilingual](https://img.shields.io/badge/i18n-EN%20%7C%20FR-22C55E?style=for-the-badge)](./assets/js/i18n.js)
+
+[Features](#-key-features) • [Screenshots](#-live-interface-screenshots) • [DSS Architecture](#-3-component-dss-architecture) • [WSM Math](#-mathematical-formulation-wsm) • [API](#-restful-api-reference) • [Quick Start](#-installation--quick-start)
+
+</div>
 
 ---
 
 ## 📌 Project Overview
 
-Choosing a university specialization is a multi-criteria decision-making problem. This application is a web-based **Decision Support System (DSS)** that evaluates, ranks, and recommends university specializations for students using the **Weighted Sum Model (WSM)**.
+Choosing a computer science specialization is a multi-criteria decision problem involving competing personal aptitudes, academic difficulty, and career goals. **DSS University** is a full-stack **Decision Support System (DSS)** built around **Simon's (1960) 4-Phase Decision-Making Process** (*Intelligence → Design → Choice → Review*) and the **Weighted Sum Model (WSM)**.
 
-### Features
-- **Student Management:** Profiles, roles (Admin / Student), and accounts.
-- **Specialization Management:** Codes (P1–P4), bilingual names (EN/FR), descriptions.
-- **Criteria & Weighting:** Optimization direction (Maximize/Minimize) and weight configuration (sum = 1.00).
-- **Evaluation Matrix:** Evaluation of specializations on a 1–10 scale.
-- **Weighted Sum Model Engine:** Dynamic column min/max normalization, criteria weighting, tie detection, and ranking.
-- **Visual Analytics:** Interactive Chart.js score bar charts and criteria radar comparison charts.
-- **Bilingual Interface:** Instant EN/FR toggle with zero page reloads.
-- **Dark Mode First:** Sleek, high-contrast, data-dashboard aesthetic.
+Rather than acting as an opaque "black box", the platform exposes every computational step—from raw `1–10` evaluation inputs to min/max column normalization, weight normalization, weighted criterion contributions, tie detection, interactive *What-If* weight simulation, printable orientation dossiers, and an optional context-aware Gemini AI assistant.
 
 ---
 
-## 🎯 UML Use Case Diagram
+## ✨ Key Features
 
-The system models two primary actors: **Student** (the decision maker seeking orientation) and **Administrator** (the academic department managing parameters, tracks, and student cohorts).
+| Module | Highlights |
+|---|---|
+| **Scenic Pathway Gateway** | Full-bleed campus hero with interactive modal login/registration, bilingual `EN \| FR` switcher, and Dark/Light theme toggle. |
+| **Simon's 4-Phase Workflow** | Guided *Intelligence → Design → Choice → Review* dashboard framing the DSS as an objective decision aid, never a black box. |
+| **4×6 Evaluation Matrix** | Color-coded (`1–10`) interactive scoring grid across 4 CS specializations (`P1`–`P4`) and 6 criteria with live validation and reset. |
+| **Transparent WSM Engine** | Decoupled server-side [`WSMModel`](models/WSMModel.php) + client preview [`wsm.js`](assets/js/wsm.js) with full *Raw → Normalized → Weighted* step inspection. |
+| **What-If Sensitivity Simulation** | Live weight override simulation (`POST api/calculate.php`) to test how changing criterion priorities impacts specialization rankings. |
+| **Visual Analytics (Chart.js)** | Synchronized `0–10` Score Bar Chart and 6-axis Raw Criteria Profile Radar Chart with theme-aware palettes. |
+| **Official Orientation Dossier** | Printable standalone HTML/JSON academic orientation report generated via [`api/report.php`](api/report.php). |
+| **Gemini AI Orientation Assistant** | Rate-limited, server-side Gemini chatbot ([`api/chat.php`](api/chat.php)) aware of the active language and tab context. |
+| **Role-Based Governance** | **Student** workspace (self-evaluation, results, dossier) and **Admin** workspace (CRUD for students, specializations, criteria weights, and cohort review). |
+
+---
+
+## 📸 Live Interface Screenshots
+
+> *Captured directly from the running application (`Dark` & `Light` themes).*
+
+### 1. Scenic Pathway Landing & Authentication Gateway
+<div align="center">
+  <img src="assets/images/screenshots/landing.png" alt="DSS University Scenic Pathway Landing Page" width="92%" />
+  <br/>
+  <sub><b>Scenic Pathway Hero</b> — Full-bleed campus backdrop, flowing track-waypoint ribbon, bilingual toggle, and modal Sign In / Register gateway.</sub>
+</div>
+
+### 2. Dashboard, Evaluation Matrix, Transparent WSM & Analytics
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/images/screenshots/dashboard.png" alt="Dashboard Overview with Simon's Decision-Making Process" />
+      <br/>
+      <b>Dashboard Overview (Dark Mode)</b><br/>
+      <sub>Custom WSM Decision Compass emblem, Simon's 4-phase workflow, and live completion metrics.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/images/screenshots/evaluation-matrix.png" alt="4x6 Evaluation Matrix" />
+      <br/>
+      <b>4×6 Evaluation Matrix</b><br/>
+      <sub>Color-coded <code>1–10</code> score inputs with optimization direction (<code>↑ MAX</code> / <code>↓ MIN</code>) and criterion weights.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/images/screenshots/results-ranking.png" alt="Results & Transparent WSM Breakdown" />
+      <br/>
+      <b>Results & Transparent WSM Breakdown</b><br/>
+      <sub>Official server WSM calculation, <code>Raw → Norm → Weighted</code> tabs, and Orientation Dossier export.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/images/screenshots/results-charts.png" alt="Score Bar Chart and Criteria Radar Chart" />
+      <br/>
+      <b>Visual Analytics (Chart.js)</b><br/>
+      <sub><code>0–10</code> Score Bar Chart aligned with the ranking table and Criteria Profile Radar comparison.</sub>
+    </td>
+  </tr>
+</table>
+
+### 3. Dual-Theme Support (Light Mode Showcase)
+<div align="center">
+  <img src="assets/images/screenshots/light-mode.png" alt="DSS University Light Mode Results View" width="92%" />
+  <br/>
+  <sub><b>Light Mode Interface</b> — High-contrast daylight palette with instant Dark/Light switching and zero page reloads.</sub>
+</div>
+
+---
+
+## 🏗️ 3-Component DSS Architecture
+
+The codebase follows the classic **3-Component DSS Architecture** separating data persistence, mathematical modeling, and user interaction:
 
 ```mermaid
 flowchart LR
-    %% Actors
+    subgraph HMI["🖥️ Human-Machine Interface (Frontend)"]
+        UI["index.php & style.css<br/>Scenic Gateway · Matrix · Dashboard"]
+        JS["app.js · auth.js · i18n.js<br/>charts.js · wsm.js · chatbot.js"]
+    end
+
+    subgraph MB["⚙️ Model Base & Services (PHP 8)"]
+        WSM["models/WSMModel.php<br/>Min/Max Normalization · Tie Detection"]
+        API["RESTful JSON APIs<br/>calculate.php · report.php · chat.php"]
+        AI["includes/gemini.php<br/>Rate-Limited AI Advisor"]
+    end
+
+    subgraph IB["🗄️ Information Base (MySQL / MariaDB)"]
+        DB[("dss_university<br/>users · students · specializations<br/>criteria · evaluations")]
+    end
+
+    UI <--> JS
+    JS <-->|Fetch JSON| API
+    API <--> WSM
+    API <--> AI
+    API <-->|PDO Prepared Statements| DB
+
+    classDef hmiNode fill:#12121a,stroke:#6366f1,stroke-width:1.5px,color:#f0f0f5;
+    classDef mbNode fill:#16162a,stroke:#E5A93B,stroke-width:1.5px,color:#f0f0f5;
+    classDef ibNode fill:#0f172a,stroke:#22c55e,stroke-width:1.5px,color:#f0f0f5;
+    class UI,JS hmiNode;
+    class WSM,API,AI mbNode;
+    class DB ibNode;
+```
+
+### 🎯 UML Use Case Diagram
+
+```mermaid
+flowchart LR
     subgraph Actors["👥 System Actors"]
         Student["🎓 Student<br/>(Orientation Candidate)"]
         Admin["👨‍💼 Administrator<br/>(Academic Department)"]
     end
 
-    %% System Boundary
-    subgraph DSS["🏫 Decision Support System (DSS University)"]
+    subgraph DSS["🏫 DSS University System Boundary"]
         direction TB
-
-        %% Authentication & Preferences
-        subgraph Mod_Auth["Authentication & User Preferences"]
+        subgraph Mod_Auth["Authentication & Preferences"]
             UC_Register(["Register Account"])
-            UC_CreateProfile(["Create Student Profile"])
             UC_Login(["Log In / Authenticate"])
-            UC_Logout(["Log Out"])
-            UC_Prefs(["Toggle Dark/Light Mode & Language (EN/FR)"])
+            UC_Prefs(["Toggle Dark/Light & EN/FR"])
         end
 
-        %% Orientation & Decision Engine
-        subgraph Mod_WSM["Orientation & WSM Decision Engine"]
-            UC_ViewSpec(["Browse Specializations (P1–P4)"])
-            UC_ViewCrit(["View Criteria & Weights"])
-            UC_InputEval(["Fill / Edit Evaluation Matrix (1–10)"])
-            UC_RunWSM(["Execute WSM Calculation"])
-            UC_Normalize(["Normalize Criteria (Min/Max)"])
-            UC_Weighting(["Apply Criteria Weights"])
-            UC_TieBreaker(["Aggregate Scores & Detect Ties"])
-            UC_ViewResults(["View Ranking & Recommendation"])
-            UC_Charts(["Explore Visual Analytics (Bar / Radar)"])
+        subgraph Mod_WSM["WSM Decision Engine & Analytics"]
+            UC_Browse(["Browse Tracks P1–P4 & Criteria"])
+            UC_Matrix(["Score 4×6 Evaluation Matrix"])
+            UC_RunWSM(["Execute Transparent WSM"])
+            UC_WhatIf(["Run What-If Weight Simulation"])
+            UC_Charts(["Explore Bar & Radar Charts"])
+            UC_Dossier(["Print / Export Orientation Dossier"])
+            UC_Chat(["Ask Gemini Orientation Chatbot"])
         end
 
-        %% Administrative Governance
         subgraph Mod_Admin["Administrative Governance"]
             UC_ManageStudents(["Manage Students (CRUD)"])
             UC_ManageSpec(["Manage Specializations (CRUD)"])
             UC_ManageCrit(["Manage Criteria & Weights (CRUD)"])
-            UC_ReviewAll(["View Any Student's Evaluations & DSS"])
+            UC_ReviewAll(["Review Any Student Matrix & WSM"])
         end
     end
 
-    %% Student Associations
     Student --> UC_Register
     Student --> UC_Login
-    Student --> UC_Logout
     Student --> UC_Prefs
-    Student --> UC_ViewSpec
-    Student --> UC_ViewCrit
-    Student --> UC_InputEval
+    Student --> UC_Browse
+    Student --> UC_Matrix
     Student --> UC_RunWSM
-    Student --> UC_ViewResults
+    Student --> UC_WhatIf
+    Student --> UC_Dossier
+    Student --> UC_Chat
 
-    %% Administrator Associations
     Admin --> UC_Login
-    Admin --> UC_Logout
     Admin --> UC_Prefs
     Admin --> UC_ManageStudents
     Admin --> UC_ManageSpec
     Admin --> UC_ManageCrit
     Admin --> UC_ReviewAll
-    Admin --> UC_ViewResults
 
-    %% Include Relationships
-    UC_Register -.->|«include»| UC_CreateProfile
-    UC_RunWSM -.->|«include»| UC_Normalize
-    UC_RunWSM -.->|«include»| UC_Weighting
-    UC_RunWSM -.->|«include»| UC_TieBreaker
+    UC_RunWSM -.->|«extend»| UC_Charts
     UC_ReviewAll -.->|«include»| UC_RunWSM
 
-    %% Extend Relationships
-    UC_ViewResults -.->|«extend»| UC_Charts
-
-    %% Styling
     classDef actorNode fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc;
     classDef ucNode fill:#0f172a,stroke:#64748b,stroke-width:1.5px,color:#f1f5f9;
     classDef highlightNode fill:#1e1b4b,stroke:#818cf8,stroke-width:2px,color:#ffffff;
 
     class Student,Admin actorNode;
-    class UC_Register,UC_CreateProfile,UC_Login,UC_Logout,UC_Prefs,UC_ViewSpec,UC_ViewCrit,UC_InputEval,UC_Normalize,UC_Weighting,UC_TieBreaker,UC_ManageStudents,UC_ManageSpec,UC_ManageCrit,UC_ReviewAll ucNode;
-    class UC_RunWSM,UC_ViewResults,UC_Charts highlightNode;
+    class UC_Register,UC_Login,UC_Prefs,UC_Browse,UC_Matrix,UC_WhatIf,UC_Dossier,UC_Chat,UC_ManageStudents,UC_ManageSpec,UC_ManageCrit,UC_ReviewAll ucNode;
+    class UC_RunWSM,UC_Charts highlightNode;
 ```
 
-### 👥 System Actors
+---
 
-| Actor | Type | Description |
+## 📐 Mathematical Formulation (WSM)
+
+Implemented in [`models/WSMModel.php`](models/WSMModel.php) (server source of truth) and mirrored in [`assets/js/wsm.js`](assets/js/wsm.js) (instant client preview):
+
+Given $m$ specializations $A_i$ ($i = 1, \dots, m$), $n$ criteria $C_j$ ($j = 1, \dots, n$), raw score matrix $X = [x_{ij}]$ with $x_{ij} \in [1, 10]$, and weights $w_j$:
+
+1. **Weight Normalization** (ensures $\sum w'_j = 1.00$ even during *What-If* simulations):
+   $$w'_j = \frac{w_j}{\sum_{k=1}^{n} w_k}$$
+
+2. **Column-Wise Min/Max Normalization**:
+   - **Maximize (Benefit criteria, e.g., Programming, Career Opportunities):**
+     $$r_{ij} = \frac{x_{ij}}{\max_k x_{kj}}$$
+   - **Minimize (Cost criteria, e.g., Difficulty):**
+     $$r_{ij} = \frac{\min_k x_{kj}}{x_{ij}}$$
+
+3. **Weighted Aggregation & `0–10` Score**:
+   $$v_{ij} = w'_j \cdot r_{ij}, \qquad S_i = \sum_{j=1}^{n} v_{ij} \in [0, 1], \qquad \text{Score}_{10} = 10 \cdot S_i$$
+
+4. **Ranking & Tie Detection**:
+   - Specializations are ranked in descending order of $S_i$.
+   - Scores within $\epsilon = 0.0001$ (`WSMModel::TIE_EPSILON`) are explicitly flagged as **Tied** (including first-place ties).
+
+---
+
+## 📂 Project Structure
+
+```text
+dss-university/
+├── api/
+│   ├── auth.php                 # Session login, registration, logout, status check
+│   ├── calculate.php            # Server WSM calculation & What-If weight simulation
+│   ├── chat.php                 # Rate-limited Gemini AI chatbot endpoint
+│   ├── criteria.php             # Criteria CRUD (weights & maximize/minimize type)
+│   ├── evaluations.php          # Student evaluation matrix GET / bulk upsert / delete
+│   ├── report.php               # JSON & printable HTML orientation dossier generator
+│   ├── specializations.php      # Specializations CRUD (P1–P4)
+│   └── students.php             # Student profile management (CRUD)
+├── assets/
+│   ├── css/style.css            # Design tokens, dark/light themes, matrix & print styles
+│   ├── images/screenshots/      # README showcase screenshots
+│   ├── img/                     # Scenic pathway campus & library photography
+│   └── js/
+│       ├── app.js               # Main SPA controller, matrix, transparent WSM & What-If UI
+│       ├── auth.js              # Auth modal, password visibility toggle, validation
+│       ├── charts.js            # Chart.js bar (0–10) & radar comparison visualizations
+│       ├── chatbot.js           # Floating AI orientation assistant widget
+│       ├── i18n.js              # Bilingual EN / FR translation dictionary
+│       └── wsm.js               # Client-side WSM preview calculator
+├── config/database.php          # Singleton PDO MySQL connection
+├── database/
+│   ├── schema.sql               # 5-table relational schema (users, students, specializations, criteria, evaluations)
+│   └── seed.php                 # Automated DB creator, schema loader & bcrypt seeder
+├── includes/
+│   ├── env.php                  # Lightweight .env loader
+│   ├── gemini.php               # Google Gemini REST API client
+│   └── helpers.php              # CORS, session auth guards, JSON response helpers
+├── models/WSMModel.php          # Decoupled WSM calculation & tie-detection engine
+├── .env.example                 # Template for optional Gemini AI configuration
+└── index.php                    # Scenic pathway landing page & SPA dashboard shell
+```
+
+---
+
+## 🔌 RESTful API Reference
+
+| Endpoint | Methods | Purpose |
 |---|---|---|
-| **Student** | Human / Primary | High-school graduate or 3rd-year undergraduate student. Evaluates specializations against decision criteria, computes scores, and consults recommendations. |
-| **Administrator** | Human / Secondary | Department chair or academic advisor. Configures criteria weights ($\sum w_j = 1.00$), defines optimization directions (maximize/minimize), curates programs, and supervises student evaluations. |
-
-### 📋 Use Case Specifications
-
-| ID | Use Case Name | Primary Actor | Description | Relationships |
-|---|---|---|---|---|
-| **UC01** | Register Account | Student | Creates a new user credential and auto-links a student profile record. | `<<include>>` UC02 (Create Student Profile) |
-| **UC02** | Create Student Profile | System | Generates a student entity (`first_name`, `last_name`, `email`) associated with the user account. | Included by UC01 |
-| **UC03** | Authenticate / Log In | Student, Admin | Verifies bcrypt-hashed credentials and initializes user session with role permissions. | — |
-| **UC04** | Toggle Preferences | Student, Admin | Switches UI language between English and French; toggles light/dark theme. | — |
-| **UC05** | Browse Specializations | Student, Admin | Views curriculum objectives, codes (P1–P4), and bilingual program descriptions. | — |
-| **UC06** | View Decision Criteria | Student, Admin | Consults criteria definitions, direction (benefit vs. cost), and current relative weights. | — |
-| **UC07** | Input / Edit Evaluations | Student | Inputs or updates scores (1.00 to 10.00) for each specialization across all decision criteria. | — |
-| **UC08** | Execute WSM Calculation | Student, Admin | Triggers the Weighted Sum Model engine to compute normalized matrix and weighted sums. | `<<include>>` UC09, UC10, UC11 |
-| **UC09** | Normalize Decision Matrix | System | Applies column-wise normalization ($r_{ij} = x_{ij}/\max$ for beneficial, $r_{ij} = \min/x_{ij}$ for cost criteria). | Included by UC08 |
-| **UC10** | Apply Criteria Weights | System | Multiplies normalized values $r_{ij}$ by criterion weights $w_j$. | Included by UC08 |
-| **UC11** | Rank Alternatives & Detect Ties | System | Ranks specializations in descending order, flags the optimal recommendation, and alerts ties. | Included by UC08 |
-| **UC12** | View Results & Recommendation | Student, Admin | Displays final ranking table, percentage scores, and highlighted top recommendation. | `<<extend>>` UC13 |
-| **UC13** | Explore Visual Analytics | Student, Admin | Renders dynamic Chart.js visualizations (overall score bar chart & criteria radar comparison). | Extension of UC12 |
-| **UC14** | Manage Students | Admin | Performs full CRUD operations on student records and manages account associations. | — |
-| **UC15** | Manage Specializations | Admin | Adds, modifies, or deletes academic specializations (P1–Pn). | — |
-| **UC16** | Manage Criteria & Weights | Admin | Adds, edits, or deletes criteria; configures optimization directions and ensures $\sum w_j = 1.00$. | — |
-| **UC17** | Review Any Student Evaluations | Admin | Selects any enrolled student to inspect their evaluation matrix and run DSS rankings on their behalf. | `<<include>>` UC08 |
+| `api/auth.php` | `POST`, `GET` | Authenticate (`login`, `register`, `logout`, `check`) |
+| `api/students.php` | `GET`, `POST` | List own/all students; Admin `create`, `update`, `delete` |
+| `api/specializations.php` | `GET`, `POST` | List specializations (`P1`–`P4`); Admin CRUD |
+| `api/criteria.php` | `GET`, `POST` | List criteria with `type` & `weight`; Admin CRUD |
+| `api/evaluations.php` | `GET`, `POST` | Retrieve student matrix; bulk `save` / `delete` scores |
+| `api/calculate.php` | `GET`, `POST` | Run official server WSM ranking or *What-If* custom weight simulation |
+| `api/report.php` | `GET` | Generate orientation dossier (`format=json` or printable `format=html`) |
+| `api/chat.php` | `POST` | Send message + session history to Gemini AI assistant |
 
 ---
 
-## 🛠️ Technology Stack
-
-| Layer | Technology |
-|---|---|
-| **Frontend** | HTML5, Tailwind CSS (CDN), Vanilla ES6+ JavaScript, Chart.js |
-| **Backend** | PHP (Native PDO with prepared statements, RESTful JSON APIs) |
-| **Database** | MySQL / MariaDB (Relational schema with foreign keys, checks, indexes) |
-| **Design Standard** | UI/UX Pro Max Design Tokens (Contrast verified ≥ 4.5:1) |
-
----
-
-## 📐 Mathematical Formulation (Weighted Sum Model)
-
-Given:
-- $m$ specializations $A_i$ ($i = 1, \dots, m$)
-- $n$ criteria $C_j$ ($j = 1, \dots, n$)
-- Raw performance matrix $X = [x_{ij}]$, where $x_{ij} \in [1, 10]$
-- Weight vector $W = (w_1, w_2, \dots, w_n)$ where $\sum_{j=1}^n w_j = 1.00$
-
-### 1. Normalization
-Each criterion column is normalized based on its optimization direction:
-- **For Maximization criteria (Beneficial):**
-  $$r_{ij} = \frac{x_{ij}}{\max_k x_{kj}}$$
-- **For Minimization criteria (Cost / Difficulty):**
-  $$r_{ij} = \frac{\min_k x_{kj}}{x_{ij}}$$
-
-### 2. Aggregation & Scoring
-The overall score $S_i$ for specialization $A_i$ is computed as:
-$$S_i = \sum_{j=1}^n w_j \cdot r_{ij}$$
-
-### 3. Ranking & Tie Detection
-- Specializations are sorted in descending order of $S_i$.
-- If $S_a = S_b$, a **Tie** is flagged and highlighted in the UI and report.
-- The highest-scoring specialization is flagged as the **Recommendation**.
-
----
-
-## 🗄️ Database Schema & Entities
-
-The relational database `dss_university` consists of 5 tables:
-1. `users`: Authentication records, password hashes (`PASSWORD_BCRYPT`), and roles (`admin`, `student`).
-2. `students`: Student profile details linked to user accounts.
-3. `specializations`: Alternatives (P1 AI, P2 Cybersecurity, P3 Data Science, P4 ISSE).
-4. `criteria`: Evaluation criteria with type (`maximize`/`minimize`) and weight.
-5. `evaluations`: Student scores per specialization and criterion ($1.00 \le \text{score} \le 10.00$).
-
----
-
-## 🚀 Installation & Getting Started
+## 🚀 Installation & Quick Start
 
 ### Prerequisites
-- [XAMPP](https://www.apachefriends.org/) (or any Apache + PHP 8.x + MySQL / MariaDB environment).
+- [XAMPP](https://www.apachefriends.org/) (Apache + PHP 8.x + MySQL / MariaDB)
 
-### Setup Instructions
-1. **Clone the Repository:**
-   ```bash
-   cd C:/xampp/htdocs
-   git clone https://github.com/jalilbeka/TP-FINAL-DSS1.git dss-university
-   cd dss-university
-   ```
+### 1. Clone into `htdocs`
+```bash
+cd C:/xampp/htdocs
+git clone https://github.com/jalilbeka/TP-FINAL-DSS1.git dss-university
+cd dss-university
+```
 
-2. **Database Initialization & Seeding:**
-   Ensure MySQL is running in XAMPP, then execute the automated seeder script via CLI:
-   ```bash
-   php database/seed.php
-   ```
-   *(Alternatively, import `database/schema.sql` via phpMyAdmin or the MySQL CLI).*
+### 2. Configure Optional Gemini AI Chatbot
+```bash
+cp .env.example .env
+# Edit .env and set GEMINI_API_KEY=your_api_key_here
+```
 
-3. **Access the Application:**
-   Open your browser and navigate to:
-   ```text
-   http://localhost/dss-university/
-   ```
+### 3. Initialize & Seed the Database
+Start **MySQL** in XAMPP, then run:
+```bash
+php database/seed.php
+```
+*(Creates `dss_university`, applies `database/schema.sql`, and inserts sample users, specializations `P1`–`P4`, 6 criteria, and evaluation scores.)*
+
+### 4. Launch the Application
+Start **Apache** in XAMPP (or run `php -S localhost:8099`) and open:
+```text
+http://localhost/dss-university/
+```
 
 ### Default Credentials
 
-| Role | Username | Password | Access Scope |
+| Role | Username | Password | Capabilities |
 |---|---|---|---|
-| **Admin** | `admin` | `admin123` | Full administrative control (students, specializations, criteria, all evaluations). |
-| **Student** | `student` | `student123` | Student dashboard, specialization evaluation matrix, WSM results & analytics. |
+| **Admin** | `admin` | `admin123` | Manage students, specializations, criteria & weights; inspect any student's WSM results. |
+| **Student** | `student` | `student123` | Fill/edit the 4×6 evaluation matrix, run WSM & *What-If* simulations, export dossier. |
+
+---
+
+<div align="center">
+  <sub>University 8 Mai 1945 Guelma · Department of Computer Science · Module Decision Support Systems (3rd Year ISIL) · 2025/2026</sub>
+</div>

@@ -119,35 +119,39 @@ function handleRegister(array $input): never
         jsonResponse(false, null, 'Username, email, and password are required.', 400);
     }
 
-    if (strlen($username) < 3 || strlen($username) > 50) {
-        jsonResponse(false, null, 'Username must be between 3 and 50 characters.', 400);
+    if (strlen($username) < 3 || strlen($username) > 50 || !preg_match('/^[a-zA-Z0-9._-]+$/', $username)) {
+        jsonResponse(false, ['field' => 'username'], 'Username must be 3-50 characters (letters, numbers, ., _, -).', 400);
     }
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        jsonResponse(false, null, 'Invalid email address.', 400);
+        jsonResponse(false, ['field' => 'email'], 'Invalid email address.', 400);
     }
 
     if (strlen($password) < 6) {
-        jsonResponse(false, null, 'Password must be at least 6 characters.', 400);
+        jsonResponse(false, ['field' => 'password'], 'Password must be at least 6 characters.', 400);
     }
 
     try {
         $pdo = Database::getConnection();
-        $pdo->beginTransaction();
 
-        // Check for existing username or email
-        $stmt = $pdo->prepare(
-            "SELECT id FROM users WHERE username = :username OR email = :email LIMIT 1"
-        );
+        // Check username and email separately so the user gets an exact message
+        $stmt = $pdo->prepare("SELECT username, email FROM users WHERE username = :username OR email = :email LIMIT 1");
         $stmt->execute([':username' => $username, ':email' => $email]);
+        $existing = $stmt->fetch();
 
-        if ($stmt->fetch()) {
-            $pdo->rollBack();
-            jsonResponse(false, null, 'Username or email already exists.', 409);
+        if ($existing) {
+            if (strcasecmp($existing['username'], $username) === 0) {
+                jsonResponse(false, ['field' => 'username'], 'Username already exists.', 409);
+            }
+            jsonResponse(false, ['field' => 'email'], 'Email address is already registered.', 409);
         }
 
+        // Hash password before opening transaction (cost 10 is fast & secure)
+        $hashedPassword = password_hash($password, PASSWORD_BCRYPT, ['cost' => 10]);
+
+        $pdo->beginTransaction();
+
         // Create user account (always student role for self-registration)
-        $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
         $stmt = $pdo->prepare(
             "INSERT INTO users (username, email, password, role)
              VALUES (:username, :email, :password, 'student')"

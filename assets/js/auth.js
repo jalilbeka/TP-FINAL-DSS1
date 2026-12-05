@@ -24,10 +24,10 @@ const auth = (() => {
  */
 function validateRegistration(username, password, email, fullname) {
 
-    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+    if (!/^[a-zA-Z0-9._-]{3,50}$/.test(username)) {
         return {
             valid: false,
-            message: 'Username must be 3-20 characters (letters, numbers, underscore).'
+            message: 'Username must be 3-50 characters (letters, numbers, ., _, -).'
         };
     }
 
@@ -109,9 +109,14 @@ function validateRegistration(username, password, email, fullname) {
         return { success: true, message: i18n.t('auth.register_success') };
       }
 
-      return { success: false, message: res?.message || i18n.t('auth.error_exists') };
+      return { success: false, message: res?.message || i18n.t('common.error') };
     } catch (err) {
-      return { success: false, message: i18n.t('auth.error_exists') };
+      const field = err?.data?.data?.field;
+      if (err?.status === 409) {
+        if (field === 'email') return { success: false, message: i18n.t('auth.error_email_exists') };
+        if (field === 'username') return { success: false, message: i18n.t('auth.error_exists') };
+      }
+      return { success: false, message: err?.message || i18n.t('common.error') };
     }
   }
 
@@ -150,13 +155,35 @@ function validateRegistration(username, password, email, fullname) {
   }
 
   /**
+   * Show or clear inline feedback inside the Stitch auth dialog (Top Layer safe).
+   */
+  function setModalAlert(message = '', type = 'error') {
+    const el = document.getElementById('auth-modal-alert');
+    if (!el) return;
+    if (!message) {
+      el.className = 'hidden px-3.5 py-2.5 rounded-xl text-xs font-medium border';
+      el.textContent = '';
+      return;
+    }
+    const styles =
+      type === 'success'
+        ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-600 dark:text-emerald-400'
+        : 'bg-red-500/10 border-red-500/35 text-red-600 dark:text-red-400';
+    el.className = `px-3.5 py-2.5 rounded-xl text-xs font-medium border ${styles}`;
+    el.textContent = message;
+  }
+
+  /**
    * Toggle UI based on authentication state.
    */
   function onAuthStateChanged(loggedIn) {
     const authScreen = document.getElementById('auth-screen');
     const dashboard = document.getElementById('dashboard');
+    const modal = document.getElementById('auth-modal');
 
     if (loggedIn) {
+      if (modal?.open) modal.close();
+      setModalAlert('');
       authScreen?.classList.add('hidden');
       dashboard?.classList.remove('hidden');
       window.app?.onLogin?.();
@@ -167,24 +194,55 @@ function validateRegistration(username, password, email, fullname) {
   }
 
   /**
-   * Switch between login and registration tabs.
+   * Open the Stitch <dialog id="auth-modal"> in login or register mode.
+   */
+  function openModal(mode = 'login') {
+    switchTab(mode);
+    setModalAlert('');
+    const modal = document.getElementById('auth-modal');
+    if (modal && !modal.open) {
+      modal.showModal();
+    }
+  }
+
+  /**
+   * Switch between login and registration tabs inside Stitch modal.
    */
   function switchTab(type) {
+    const isLogin = type !== 'register';
     const loginTab = document.getElementById('auth-tab-login');
     const registerTab = document.getElementById('auth-tab-register');
     const loginForm = document.getElementById('login-form');
     const registerForm = document.getElementById('register-form');
+    const modalTitle = document.getElementById('auth-modal-title');
 
-    if (type === 'register') {
-      loginTab?.classList.remove('active');
-      registerTab?.classList.add('active');
-      loginForm?.classList.add('hidden');
-      registerForm?.classList.remove('hidden');
-    } else {
-      loginTab?.classList.add('active');
-      registerTab?.classList.remove('active');
+    const activePill = 'py-2 rounded-full bg-skydeep dark:bg-primaryblue text-white dark:text-darkbg text-xs font-semibold transition-colors';
+    const inactivePill = 'py-2 rounded-full text-mutedink dark:text-darkmuted text-xs font-semibold hover:text-ink dark:hover:text-darkink transition-colors';
+
+    setModalAlert('');
+
+    if (isLogin) {
+      if (loginTab) loginTab.className = activePill;
+      if (registerTab) registerTab.className = inactivePill;
       loginForm?.classList.remove('hidden');
+      loginForm?.classList.add('flex');
       registerForm?.classList.add('hidden');
+      registerForm?.classList.remove('flex');
+      if (modalTitle) {
+        modalTitle.setAttribute('data-i18n', 'landing.modal_login_title');
+        modalTitle.textContent = i18n.t('landing.modal_login_title');
+      }
+    } else {
+      if (loginTab) loginTab.className = inactivePill;
+      if (registerTab) registerTab.className = activePill;
+      loginForm?.classList.add('hidden');
+      loginForm?.classList.remove('flex');
+      registerForm?.classList.remove('hidden');
+      registerForm?.classList.add('flex');
+      if (modalTitle) {
+        modalTitle.setAttribute('data-i18n', 'landing.modal_reg_title');
+        modalTitle.textContent = i18n.t('landing.modal_reg_title');
+      }
     }
   }
 
@@ -192,25 +250,60 @@ function validateRegistration(username, password, email, fullname) {
    * Initialize auth UI event listeners.
    */
   function init() {
-    // Tab toggle between login and register
     const loginTab = document.getElementById('auth-tab-login');
     const registerTab = document.getElementById('auth-tab-register');
     const loginForm = document.getElementById('login-form');
     const registerForm = document.getElementById('register-form');
+    const modal = document.getElementById('auth-modal');
+    const menuBtn = document.getElementById('sp-menu-btn');
+    const mobileMenu = document.getElementById('sp-mobile-menu');
 
+    // Open Stitch auth dialog triggers
+    document.querySelectorAll('[data-open-auth]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          mobileMenu.classList.remove('flex');
+          menuBtn?.setAttribute('aria-expanded', 'false');
+        }
+        openModal(btn.dataset.openAuth || 'login');
+      });
+    });
+
+    // Close dialog button & backdrop click
+    document.getElementById('auth-modal-close')?.addEventListener('click', () => modal?.close());
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    // Mobile hamburger popover toggle
+    menuBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = mobileMenu?.classList.contains('hidden');
+      mobileMenu?.classList.toggle('hidden', !willOpen);
+      mobileMenu?.classList.toggle('flex', Boolean(willOpen));
+      menuBtn.setAttribute('aria-expanded', String(Boolean(willOpen)));
+    });
+
+    mobileMenu?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        menuBtn?.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (mobileMenu && !mobileMenu.classList.contains('hidden') && !mobileMenu.contains(e.target) && e.target !== menuBtn && !menuBtn?.contains(e.target)) {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        menuBtn?.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Tab toggle between login and register
     loginTab?.addEventListener('click', () => switchTab('login'));
     registerTab?.addEventListener('click', () => switchTab('register'));
-
-    // Switch links
-    document.getElementById('switch-to-register')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      switchTab('register');
-    });
-
-    document.getElementById('switch-to-login')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      switchTab('login');
-    });
 
     // Login form submission
     loginForm?.addEventListener('submit', async (e) => {
@@ -219,6 +312,7 @@ function validateRegistration(username, password, email, fullname) {
       const password = document.getElementById('login-password')?.value;
 
       if (!username || !password) {
+        setModalAlert(i18n.t('auth.error_empty'), 'error');
         window.app.showToast(i18n.t('auth.error_empty'), 'error');
         return;
       }
@@ -230,9 +324,10 @@ function validateRegistration(username, password, email, fullname) {
       const result = await login(username, password);
 
       btn.disabled = false;
-      btn.innerHTML = `<span data-i18n="auth.login_btn">${i18n.t('auth.login_btn')}</span>`;
+      btn.innerHTML = `<span data-i18n="landing.modal_login_submit">${i18n.t('landing.modal_login_submit')}</span>`;
 
       if (!result.success) {
+        setModalAlert(result.message, 'error');
         window.app.showToast(result.message, 'error');
       }
     });
@@ -246,21 +341,17 @@ function validateRegistration(username, password, email, fullname) {
       const fullname = document.getElementById('register-fullname')?.value.trim();
 
       if (!username || !password || !email || !fullname) {
+        setModalAlert(i18n.t('auth.error_empty'), 'error');
         window.app.showToast(i18n.t('auth.error_empty'), 'error');
         return;
       }
 
-      const validation = validateRegistration(
-    username,
-    password,
-    email,
-    fullname
-);
-
-if (!validation.valid) {
-    window.app.showToast(validation.message, 'error');
-    return;
-}
+      const validation = validateRegistration(username, password, email, fullname);
+      if (!validation.valid) {
+        setModalAlert(validation.message, 'error');
+        window.app.showToast(validation.message, 'error');
+        return;
+      }
 
       const btn = registerForm.querySelector('button[type="submit"]');
       btn.disabled = true;
@@ -269,15 +360,18 @@ if (!validation.valid) {
       const result = await register(username, password, email, fullname);
 
       btn.disabled = false;
-      btn.innerHTML = `<span data-i18n="auth.register_btn">${i18n.t('auth.register_btn')}</span>`;
+      btn.innerHTML = `<span data-i18n="landing.modal_reg_submit">${i18n.t('landing.modal_reg_submit')}</span>`;
 
       if (result.success) {
-        window.app.showToast(result.message, 'success');
+        registerForm.reset();
         switchTab('login');
+        setModalAlert(result.message, 'success');
+        window.app.showToast(result.message, 'success');
         if (document.getElementById('login-username')) {
           document.getElementById('login-username').value = username;
         }
       } else {
+        setModalAlert(result.message, 'error');
         window.app.showToast(result.message, 'error');
       }
     });
@@ -289,7 +383,7 @@ if (!validation.valid) {
     });
   }
 
-  return { init, getUser, isLoggedIn, isAdmin, login, register, logout, checkSession };
+  return { init, openModal, getUser, isLoggedIn, isAdmin, login, register, logout, checkSession };
 })();
 
 window.auth = auth;

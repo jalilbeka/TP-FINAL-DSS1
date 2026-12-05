@@ -4,21 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Multi-Criteria Decision Support System for University Specialization Selection - University 8 Mai 1945 Guelma">
-  <title>Specialization Decision Support System — Univ. Guelma</title>
+  <title>DSS University — Scenic Pathway Gateway</title>
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Inter, Plus Jakarta Sans, Newsreader, JetBrains Mono & Material Symbols -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
 
-  <!-- Tailwind CSS via CDN with custom configuration -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind CSS via CDN with Stitch + Dashboard configuration -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           colors: {
+            /* Google Stitch Scenic Pathway Tokens */
+            canvas: '#F7F5F0',
+            ink: '#14181F',
+            mutedink: '#4B5563',
+            stonecard: '#EDEAE2',
+            lightcard: '#FFFFFF',
+            hairline: '#DCD8CE',
+            darkbg: '#0D1117',
+            darkcard: '#141922',
+            darkrecessed: '#1B222E',
+            darkborder: '#283140',
+            darkink: '#F2F4F8',
+            darkmuted: '#9BA7B8',
+            skydeep: '#1D4ED8',
+            primaryblue: '#3B82F6',
+            goldaccent: '#E5A93B',
+            coralpin: '#EA580C',
+            cyberteal: '#14B8A6',
+            /* Dashboard CSS Variable Tokens */
             'bg-primary': 'var(--bg-primary)',
             'bg-secondary': 'var(--bg-secondary)',
             'bg-tertiary': 'var(--bg-tertiary)',
@@ -36,13 +56,19 @@
             'accent-info': 'var(--accent-info)',
           },
           fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+            sans: ['"Inter"', '"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
           }
         }
       }
     };
   </script>
+
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; } }
+  </style>
 
   <!-- Chart.js via CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -50,174 +76,281 @@
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="bg-[var(--bg-primary)] text-[var(--text-primary)] font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+<body class="bg-canvas dark:bg-darkbg text-ink dark:text-darkink font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
 
   <!-- ============================================================
-       1. Authentication Screen (Login / Register)
+       1. Google Stitch Scenic Pathway Landing / Authentication Gateway
        ============================================================ -->
-  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8 relative overflow-hidden">
-    <!-- Subtle gradient glow backdrop -->
-    <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full blur-3xl pointer-events-none" style="background: rgba(99, 102, 241, 0.14);"></div>
-    <div class="absolute -bottom-40 -right-40 w-96 h-96 rounded-full blur-3xl pointer-events-none" style="background: rgba(6, 182, 212, 0.14);"></div>
+  <div id="auth-screen" class="min-h-[1024px] flex flex-col bg-canvas dark:bg-darkbg text-ink dark:text-darkink" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <div class="w-full max-w-md relative z-10">
-      <!-- University & System Branding Card -->
-      <div class="text-center mb-8">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl badge-soft-primary border border-[var(--border-default)] mb-4 shadow-lg">
-          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-          </svg>
+    <!-- FULL-BLEED SCENIC ARCHITECTURAL HERO WITH FLOWING PATHWAY RIBBON -->
+    <section class="relative w-full min-h-[540px] lg:min-h-[600px] bg-skydeep overflow-hidden flex flex-col justify-between">
+      <!-- Campus Architectural Backdrop -->
+      <img src="assets/img/campus-hero.jpg" alt="Sunlit Mediterranean university campus architecture under a clear blue sky" class="absolute inset-0 w-full h-full object-cover object-center">
+      <!-- Subtle Sky Scrim for >= 4.5:1 Text Contrast -->
+      <div class="absolute inset-0 bg-gradient-to-r from-darkbg/95 via-darkbg/75 to-darkbg/35"></div>
+
+      <!-- Sweeping White Ribbon Path + Waypoint Pins -->
+      <svg viewBox="0 0 1440 600" fill="none" preserveAspectRatio="none" aria-hidden="true" class="hidden md:block absolute inset-0 w-full h-full pointer-events-none">
+        <path d="M-40,145 C140,105 320,175 500,145 C680,115 840,155 790,95 C745,45 660,100 710,165 C775,245 1050,285 1480,145" stroke="#F2F4F8" stroke-width="11" stroke-linecap="round"></path>
+        <!-- Pin 1 -->
+        <circle cx="560" cy="140" r="14" fill="#F2F4F8"></circle>
+        <circle cx="560" cy="140" r="7" fill="#3B82F6"></circle>
+        <!-- Pin 2 (Loop) -->
+        <circle cx="778" cy="88" r="14" fill="#F2F4F8"></circle>
+        <circle cx="778" cy="88" r="7" fill="#E5A93B"></circle>
+      </svg>
+
+      <!-- Floating Top Navigation Bar -->
+      <header class="relative z-20 px-4 sm:px-6 lg:px-12 py-4 sm:py-5 flex items-center justify-between gap-2 sm:gap-4 text-darkink">
+        <div class="flex items-center gap-3 sm:gap-6 relative shrink-0">
+          <button id="sp-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sp-mobile-menu" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-darkcard border border-darkborder text-darkink flex items-center justify-center hover:border-primaryblue transition-colors shrink-0">
+            <span class="material-symbols-outlined text-lg">menu</span>
+          </button>
+          <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-darkink/90">
+            <a href="#method" class="hover:text-darkink" data-i18n="landing.nav_method">Method</a>
+            <a href="#tracks" class="hover:text-darkink" data-i18n="landing.nav_tracks">Tracks P1–P4</a>
+            <a href="#criteria" class="hover:text-darkink" data-i18n="landing.nav_criteria">Criteria</a>
+          </nav>
+
+          <!-- Mobile Navigation Popover -->
+          <div id="sp-mobile-menu" class="hidden absolute top-12 left-0 w-52 rounded-2xl bg-darkcard/95 border border-darkborder shadow-xl p-2 flex-col gap-1 text-xs font-medium text-darkink backdrop-blur-md z-30">
+            <a href="#method" class="px-3 py-2 rounded-xl hover:bg-darkrecessed transition-colors" data-i18n="landing.nav_method">Method</a>
+            <a href="#tracks" class="px-3 py-2 rounded-xl hover:bg-darkrecessed transition-colors" data-i18n="landing.nav_tracks">Tracks P1–P4</a>
+            <a href="#criteria" class="px-3 py-2 rounded-xl hover:bg-darkrecessed transition-colors" data-i18n="landing.nav_criteria">Criteria</a>
+            <div class="border-t border-darkborder my-1"></div>
+            <button type="button" data-open-auth="login" class="text-left px-3 py-2 rounded-xl text-primaryblue hover:bg-darkrecessed transition-colors font-semibold" data-i18n="auth.login_btn">Sign In</button>
+            <button type="button" data-open-auth="register" class="text-left px-3 py-2 rounded-xl text-goldaccent hover:bg-darkrecessed transition-colors font-semibold" data-i18n="auth.register_btn">Create Account</button>
+          </div>
         </div>
-        <div class="text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold mb-1" data-i18n="auth.badge">
-          University 8 Mai 1945 Guelma · Computer Science Dept
+
+        <div class="flex flex-col items-center text-center min-w-0">
+          <span class="font-serif text-lg sm:text-xl font-medium tracking-tight text-darkink whitespace-nowrap">DSS Guelma</span>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-goldaccent whitespace-nowrap">WSM · ISIL</span>
         </div>
-        <h1 class="text-3xl font-bold tracking-tight text-[var(--text-primary)]" data-i18n="auth.title">
-          Specialization Decision Support System
+
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button id="sp-lang-btn" type="button" aria-label="Toggle language" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-darkcard/85 border border-darkborder text-[11px] sm:text-xs font-mono text-darkink hover:border-primaryblue transition-colors whitespace-nowrap">
+            <span id="sp-lang">EN | FR</span>
+          </button>
+          <button id="sp-theme-btn" type="button" aria-label="Toggle color theme" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-darkcard/85 border border-darkborder text-darkink flex items-center justify-center hover:border-primaryblue transition-colors shrink-0">
+            <span class="material-symbols-outlined text-base" id="sp-theme-icon">light_mode</span>
+          </button>
+          <button type="button" data-open-auth="login" class="px-3.5 sm:px-5 py-2 rounded-full bg-primaryblue text-darkbg text-xs font-semibold hover:bg-darkink transition-colors whitespace-nowrap" data-i18n="auth.login_btn">
+            Sign In
+          </button>
+        </div>
+      </header>
+
+      <!-- Hero Copy Sitting Cleanly in Open Sky -->
+      <div class="relative z-10 px-6 lg:px-20 pb-20 pt-4 max-w-2xl flex flex-col items-start gap-4">
+        <span class="px-2.5 py-1 rounded bg-darkbg/90 border border-darkborder font-mono text-[11px] uppercase tracking-widest text-goldaccent" data-i18n="landing.hero_badge">
+          UNIV. 8 MAI 1945 GUELMA · COMPUTER SCIENCE
+        </span>
+        <h1 data-i18n="landing.hero_title" class="text-4xl sm:text-5xl font-semibold leading-tight tracking-tight text-darkink">
+          Orientation quest through your four CS tracks!
         </h1>
-        <p class="text-sm text-[var(--text-secondary)] mt-2 leading-relaxed" data-i18n="auth.subtitle">
-          Multi-Criteria Academic Orientation & Specialization Selection powered by the Weighted Sum Model (WSM)
+        <p data-i18n="landing.hero_sub" class="text-sm text-darkink max-w-sm leading-relaxed">
+          Evaluate Artificial Intelligence, Cybersecurity, Data Science, and ISSE across six weighted criteria using the Weighted Sum Model.
         </p>
-      </div>
-
-      <!-- Main Auth Box -->
-      <div class="bg-[var(--bg-secondary)] border border-[var(--border-default)] rounded-2xl p-6 sm:p-8 shadow-xl backdrop-blur-sm">
-        <!-- Auth Tabs (Login / Register) -->
-        <div class="flex border-b border-[var(--border-default)] mb-6">
-          <button id="auth-tab-login" type="button" class="auth-tab active">
-            <span data-i18n="auth.login">Login</span>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button type="button" data-open-auth="login" class="px-6 py-3 rounded-full bg-primaryblue text-darkbg text-xs font-semibold hover:bg-darkink transition-colors" data-i18n="landing.cta_signin">
+            Sign In to Matrix
           </button>
-          <button id="auth-tab-register" type="button" class="auth-tab">
-            <span data-i18n="auth.register">Register</span>
+          <button type="button" data-open-auth="register" class="px-6 py-3 rounded-full bg-darkcard/90 border border-darkborder text-darkink text-xs font-semibold hover:border-primaryblue transition-colors" data-i18n="landing.cta_register">
+            Create Account
           </button>
         </div>
-
-        <!-- Login Form -->
-        <form id="login-form" class="space-y-4">
-          <div>
-            <label for="login-username" class="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5" data-i18n="auth.username">
-              Username
-            </label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[var(--text-muted)]">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              </span>
-              <input type="text" id="login-username" required autocomplete="username"
-                class="w-full pl-10 pr-3.5 py-2.5 bg-[var(--bg-input)] border border-[var(--border-default)] rounded-lg text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] focus:outline-none transition-colors"
-                placeholder="Enter username">
-            </div>
-          </div>
-
-          <div>
-            <label for="login-password" class="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5" data-i18n="auth.password">
-              Password
-            </label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[var(--text-muted)]">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </span>
-              <input type="password" id="login-password" required autocomplete="current-password"
-                class="w-full pl-10 pr-10 py-2.5 bg-[var(--bg-input)] border border-[var(--border-default)] rounded-lg text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] focus:outline-none transition-colors"
-                placeholder="••••••••">
-              <button type="button" data-toggle-password="login-password"
-                class="absolute inset-y-0 right-0 pr-3 flex items-center text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
-                aria-label="Show password" aria-pressed="false" data-i18n-title="auth.show_password" title="Show password">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <button type="submit" class="w-full mt-2 py-2.5 px-4 bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white font-medium rounded-lg text-sm shadow-md hover:shadow-lg shadow-[var(--accent-primary)]/20 transition-all flex items-center justify-center gap-2">
-            <span data-i18n="auth.login_btn">Sign In</span>
-          </button>
-
-          <p class="text-center text-xs text-[var(--text-secondary)] mt-4">
-            <span data-i18n="auth.no_account">Don't have an account?</span>
-            <a href="#" id="switch-to-register" class="text-[var(--accent-primary)] hover:underline ml-1 font-medium" data-i18n="auth.switch_register">Register here</a>
-          </p>
-        </form>
-
-        <!-- Register Form -->
-        <form id="register-form" class="space-y-4 hidden">
-          <div>
-            <label for="register-username" class="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5" data-i18n="auth.username">
-              Username
-            </label>
-            <input type="text" id="register-username" required
-              class="w-full px-3.5 py-2.5 bg-[var(--bg-input)] border border-[var(--border-default)] rounded-lg text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none transition-colors"
-              placeholder="e.g. jdoe">
-          </div>
-
-          <div>
-            <label for="register-fullname" class="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5" data-i18n="auth.fullname">
-              Full Name
-            </label>
-            <input type="text" id="register-fullname" required
-              class="w-full px-3.5 py-2.5 bg-[var(--bg-input)] border border-[var(--border-default)] rounded-lg text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none transition-colors"
-              placeholder="First and Last Name">
-          </div>
-
-          <div>
-            <label for="register-email" class="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5" data-i18n="auth.email">
-              Email Address
-            </label>
-            <input type="email" id="register-email" required
-              class="w-full px-3.5 py-2.5 bg-[var(--bg-input)] border border-[var(--border-default)] rounded-lg text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none transition-colors"
-              placeholder="student@univ-guelma.dz">
-          </div>
-
-          <div>
-            <label for="register-password" class="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5" data-i18n="auth.password">
-              Password
-            </label>
-            <div class="relative">
-              <input type="password" id="register-password" required minlength="6" autocomplete="new-password"
-                class="w-full pl-3.5 pr-10 py-2.5 bg-[var(--bg-input)] border border-[var(--border-default)] rounded-lg text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none transition-colors"
-                placeholder="Min. 6 characters">
-              <button type="button" data-toggle-password="register-password"
-                class="absolute inset-y-0 right-0 pr-3 flex items-center text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
-                aria-label="Show password" aria-pressed="false" data-i18n-title="auth.show_password" title="Show password">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <button type="submit" class="w-full mt-2 py-2.5 px-4 bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white font-medium rounded-lg text-sm shadow-md hover:shadow-lg shadow-[var(--accent-primary)]/20 transition-all flex items-center justify-center gap-2">
-            <span data-i18n="auth.register_btn">Create Account</span>
-          </button>
-
-          <p class="text-center text-xs text-[var(--text-secondary)] mt-4">
-            <span data-i18n="auth.has_account">Already have an account?</span>
-            <a href="#" id="switch-to-login" class="text-[var(--accent-primary)] hover:underline ml-1 font-medium" data-i18n="auth.switch_login">Login here</a>
-          </p>
-        </form>
       </div>
+    </section>
 
-      <!-- Language & Project Information Bar on Auth Screen -->
-      <div class="flex items-center justify-between text-xs text-[var(--text-muted)] mt-6 px-2">
-        <div class="flex items-center bg-[var(--bg-secondary)] border border-[var(--border-default)] rounded-lg p-0.5 text-xs font-mono">
-          <button id="auth-lang-en" type="button" class="px-2 py-0.5 rounded transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)]">EN</button>
-          <span class="text-[var(--border-default)]">|</span>
-          <button id="auth-lang-fr" type="button" class="px-2 py-0.5 rounded transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)]">FR</button>
+    <!-- EDITORIAL SECTION + STAGGERED 5-CARD BENTO ROW -->
+    <main id="method" class="flex-1 bg-canvas dark:bg-darkbg px-6 lg:px-14 py-12 lg:py-16 max-w-7xl w-full mx-auto flex flex-col gap-12">
+
+      <!-- 3-Column Asymmetric Header -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <div class="md:col-span-3">
+          <span class="text-xs text-mutedink dark:text-darkmuted leading-snug block">
+            <span data-i18n="landing.editorial_kicker_1">Calibrate at any time</span><br>
+            <span data-i18n="landing.editorial_kicker_2">ISIL 3rd Year · 2025/2026</span>
+          </span>
         </div>
-        <span data-i18n="auth.footer_note">Weighted Sum Model (WSM) · Academic Year 2025/2026</span>
+        <div class="md:col-span-5">
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-ink dark:text-darkink" data-i18n="landing.editorial_title">
+            Decisions that you can verify with math
+          </h2>
+        </div>
+        <div class="md:col-span-4">
+          <p class="text-xs sm:text-sm text-mutedink dark:text-darkmuted leading-relaxed" data-i18n="landing.editorial_desc">
+            Score each track from 1 to 10 across six weighted criteria. Our WSM engine normalizes maximize and minimize columns, detects exact ties, and ranks your #1 fit.
+          </p>
+        </div>
       </div>
-    </div>
+
+      <!-- Staggered 5-Card Bento Row -->
+      <section id="tracks" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+
+        <!-- Card 1: Dark Tall WSM Vector Map Card -->
+        <article class="rounded-2xl bg-darkcard border border-darkborder text-darkink p-5 min-h-[260px] flex flex-col justify-between relative overflow-hidden">
+          <p class="text-sm font-medium leading-snug relative z-10" data-i18n="landing.card1_title">
+            Rank P1–P4 tracks through the Weighted Sum Model
+          </p>
+          <svg viewBox="0 0 220 120" fill="none" aria-hidden="true" class="w-full h-28 opacity-90">
+            <path d="M10,90 L70,55 L130,75 L205,25" stroke="#3B82F6" stroke-width="1.5"></path>
+            <path d="M25,30 L95,65 L165,45 L210,85" stroke="#283140" stroke-width="1.5"></path>
+            <circle cx="70" cy="55" r="5" fill="#E5A93B"></circle>
+            <circle cx="130" cy="75" r="4" fill="#14B8A6"></circle>
+            <circle cx="205" cy="25" r="5" fill="#3B82F6"></circle>
+          </svg>
+        </article>
+
+        <!-- Card 2: Architectural Library Card -->
+        <article class="rounded-2xl overflow-hidden relative min-h-[200px] bg-darkcard border border-hairline dark:border-darkborder flex flex-col justify-end">
+          <img src="assets/img/library-colonnade.jpg" alt="University library limestone colonnade" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-darkbg/95 via-darkbg/60 to-darkbg/15"></div>
+          <div class="relative z-10 p-4 flex flex-col justify-end text-darkink">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-goldaccent" data-i18n="landing.card2_badge">6 Criteria</span>
+            <span class="text-sm font-semibold" data-i18n="landing.card2_title">Market, Interest, Research &amp; Fit</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Recessed Bilingual & Theme Card -->
+        <article id="criteria" class="rounded-2xl bg-stonecard dark:bg-darkrecessed border border-hairline dark:border-darkborder text-ink dark:text-darkink p-5 min-h-[165px] flex flex-col justify-between">
+          <span class="material-symbols-outlined text-lg text-skydeep dark:text-goldaccent">translate</span>
+          <p class="text-xs text-mutedink dark:text-darkmuted leading-relaxed" data-i18n="landing.card3_desc">
+            Switch instantly between English &amp; French (EN | FR) and Dark or Light themes.
+          </p>
+        </article>
+
+        <!-- Card 4: Matrix Readout Card -->
+        <article class="rounded-2xl bg-lightcard dark:bg-darkcard border border-hairline dark:border-darkborder text-ink dark:text-darkink p-5 min-h-[210px] flex flex-col justify-between">
+          <p class="text-sm font-medium leading-snug" data-i18n="landing.card4_title">
+            How fast is the 4×6 matrix?
+          </p>
+          <div class="rounded-xl bg-canvas dark:bg-darkrecessed border border-hairline dark:border-darkborder p-3 flex items-center justify-between">
+            <div>
+              <span class="font-mono text-xl font-semibold text-ink dark:text-darkink block">24/24</span>
+              <span class="font-mono text-[10px] text-mutedink dark:text-darkmuted" data-i18n="landing.card4_sub">CELLS SCORED</span>
+            </div>
+            <span class="material-symbols-outlined text-skydeep dark:text-primaryblue">verified</span>
+          </div>
+        </article>
+
+        <!-- Card 5: Tall Campus Card with Ribbon & Pin -->
+        <article class="rounded-2xl overflow-hidden relative min-h-[260px] bg-darkcard border border-hairline dark:border-darkborder text-darkink">
+          <img src="assets/img/campus-hero.jpg" alt="University 8 Mai 1945 Guelma campus" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-b from-darkbg/75 via-darkbg/25 to-darkbg/65"></div>
+          <svg viewBox="0 0 220 260" fill="none" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none">
+            <path d="M-10,190 C40,140 90,220 140,175 C180,140 120,105 70,135 C20,165 110,235 230,180" stroke="#F2F4F8" stroke-width="8" stroke-linecap="round"></path>
+            <circle cx="145" cy="172" r="10" fill="#F2F4F8"></circle>
+            <circle cx="145" cy="172" r="5" fill="#3B82F6"></circle>
+          </svg>
+          <div class="relative z-10 p-5">
+            <p class="text-sm font-semibold leading-snug" data-i18n="landing.card5_title">
+              Academic orientation, through objective WSM math!
+            </p>
+          </div>
+        </article>
+
+      </section>
+    </main>
   </div>
+
+  <!-- INTERACTIVE LOGIN / REGISTER MODAL (Google Stitch Dialog) -->
+  <dialog id="auth-modal" aria-labelledby="auth-modal-title" class="w-full max-w-md rounded-2xl bg-lightcard dark:bg-darkcard border border-hairline dark:border-darkborder p-0 text-ink dark:text-darkink backdrop:bg-darkbg/75 m-auto shadow-2xl">
+    <header class="px-6 py-5 border-b border-hairline dark:border-darkborder flex items-center justify-between">
+      <div>
+        <span class="font-mono text-[11px] uppercase tracking-widest text-skydeep dark:text-goldaccent">DSS UNIVERSITY · GUELMA</span>
+        <h2 id="auth-modal-title" class="text-xl font-semibold text-ink dark:text-darkink" data-i18n="landing.modal_login_title">Sign In to Orientation</h2>
+      </div>
+      <button id="auth-modal-close" type="button" aria-label="Close dialog" class="w-8 h-8 rounded-full bg-stonecard dark:bg-darkrecessed flex items-center justify-center text-mutedink dark:text-darkmuted hover:text-ink dark:hover:text-darkink transition-colors">
+        <span class="material-symbols-outlined text-base">close</span>
+      </button>
+    </header>
+
+    <div class="p-6 flex flex-col gap-5">
+      <!-- Inline Modal Feedback Alert (visible inside Top-Layer dialog) -->
+      <div id="auth-modal-alert" role="alert" class="hidden px-3.5 py-2.5 rounded-xl text-xs font-medium border"></div>
+
+      <!-- Segmented Pill Tabs -->
+      <div class="grid grid-cols-2 p-1 rounded-full bg-stonecard dark:bg-darkrecessed border border-hairline dark:border-darkborder">
+        <button id="auth-tab-login" type="button" class="py-2 rounded-full bg-skydeep dark:bg-primaryblue text-white dark:text-darkbg text-xs font-semibold transition-colors" data-i18n="auth.login_btn">Sign In</button>
+        <button id="auth-tab-register" type="button" class="py-2 rounded-full text-mutedink dark:text-darkmuted text-xs font-semibold hover:text-ink dark:hover:text-darkink transition-colors" data-i18n="auth.register">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1">
+          <span class="text-xs font-medium text-ink dark:text-darkink" data-i18n="auth.username">Username</span>
+          <input id="login-username" type="text" required autocomplete="username" placeholder="e.g. student" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas dark:bg-darkrecessed border border-hairline dark:border-darkborder text-sm text-ink dark:text-darkink placeholder:text-mutedink dark:placeholder:text-darkmuted focus:outline-none focus:border-primaryblue focus:ring-1 focus:ring-primaryblue">
+        </label>
+        <div class="flex flex-col gap-1">
+          <label for="login-password" class="text-xs font-medium text-ink dark:text-darkink" data-i18n="auth.password">Password</label>
+          <div class="relative">
+            <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-canvas dark:bg-darkrecessed border border-hairline dark:border-darkborder text-sm text-ink dark:text-darkink placeholder:text-mutedink dark:placeholder:text-darkmuted focus:outline-none focus:border-primaryblue focus:ring-1 focus:ring-primaryblue">
+            <button type="button" data-toggle-password="login-password"
+              class="absolute inset-y-0 right-0 pr-3 flex items-center text-mutedink dark:text-darkmuted hover:text-ink dark:hover:text-darkink transition-colors"
+              aria-label="Show password" aria-pressed="false" data-i18n-title="auth.show_password" title="Show password">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="mt-1 w-full py-3 rounded-full bg-skydeep dark:bg-primaryblue text-white dark:text-darkbg text-xs font-semibold hover:opacity-95 transition-opacity flex items-center justify-center gap-2">
+          <span data-i18n="landing.modal_login_submit">Open 4×6 Evaluation Matrix</span>
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="hidden flex-col gap-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-medium text-ink dark:text-darkink" data-i18n="auth.username">Username</span>
+            <input id="register-username" type="text" placeholder="sara.mansouri" required autocomplete="username" class="w-full px-3 py-2 rounded-xl bg-canvas dark:bg-darkrecessed border border-hairline dark:border-darkborder text-xs text-ink dark:text-darkink placeholder:text-mutedink dark:placeholder:text-darkmuted focus:outline-none focus:border-primaryblue focus:ring-1 focus:ring-primaryblue">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-medium text-ink dark:text-darkink" data-i18n="auth.fullname">Full Name</span>
+            <input id="register-fullname" type="text" placeholder="Sara Mansouri" required autocomplete="name" class="w-full px-3 py-2 rounded-xl bg-canvas dark:bg-darkrecessed border border-hairline dark:border-darkborder text-xs text-ink dark:text-darkink placeholder:text-mutedink dark:placeholder:text-darkmuted focus:outline-none focus:border-primaryblue focus:ring-1 focus:ring-primaryblue">
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="text-xs font-medium text-ink dark:text-darkink" data-i18n="auth.email">University Email</span>
+          <input id="register-email" type="email" placeholder="s.mansouri@univ-guelma.dz" required autocomplete="email" class="w-full px-3 py-2 rounded-xl bg-canvas dark:bg-darkrecessed border border-hairline dark:border-darkborder text-xs text-ink dark:text-darkink placeholder:text-mutedink dark:placeholder:text-darkmuted focus:outline-none focus:border-primaryblue focus:ring-1 focus:ring-primaryblue">
+        </label>
+        <div class="flex flex-col gap-1">
+          <label for="register-password" class="text-xs font-medium text-ink dark:text-darkink" data-i18n="landing.modal_reg_password">Password (Min. 6 chars)</label>
+          <div class="relative">
+            <input id="register-password" type="password" placeholder="Create password" minlength="6" required autocomplete="new-password" class="w-full pl-3 pr-10 py-2 rounded-xl bg-canvas dark:bg-darkrecessed border border-hairline dark:border-darkborder text-xs text-ink dark:text-darkink placeholder:text-mutedink dark:placeholder:text-darkmuted focus:outline-none focus:border-primaryblue focus:ring-1 focus:ring-primaryblue">
+            <button type="button" data-toggle-password="register-password"
+              class="absolute inset-y-0 right-0 pr-3 flex items-center text-mutedink dark:text-darkmuted hover:text-ink dark:hover:text-darkink transition-colors"
+              aria-label="Show password" aria-pressed="false" data-i18n-title="auth.show_password" title="Show password">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="mt-1 w-full py-3 rounded-full bg-goldaccent text-darkbg text-xs font-semibold hover:opacity-95 transition-opacity flex items-center justify-center gap-2">
+          <span data-i18n="landing.modal_reg_submit">Create Candidate Account</span>
+        </button>
+      </form>
+    </div>
+  </dialog>
 
   <!-- ============================================================
        2. Main Dashboard Application (Hidden until authenticated)
        ============================================================ -->
-  <div id="dashboard" class="hidden flex-1 flex flex-col">
+  <div id="dashboard" class="hidden flex-1 flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
     <!-- Top Header Bar -->
     <header class="app-header h-16 border-b border-[var(--border-default)] sticky top-0 z-30 transition-colors">
       <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
         <!-- Brand / University Identity -->
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-9 h-9 shrink-0 rounded-xl badge-soft-primary border border-[var(--border-default)] flex items-center justify-center shadow-sm">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2.75a9.25 9.25 0 1 0 6.54 2.71" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+              <path d="M12 5.25v13.5M5.25 12h13.5" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity="0.22"/>
+              <polygon points="12,4.75 18.25,10 14,17.25 7.25,14.25" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
+              <path d="M12 12l4.75-5.75" stroke="#E5A93B" stroke-width="1.9" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+              <circle cx="17.75" cy="5.5" r="2.1" fill="#E5A93B"/>
             </svg>
           </div>
           <div class="min-w-0">
