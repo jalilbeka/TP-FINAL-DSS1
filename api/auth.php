@@ -74,34 +74,12 @@ function handleLogin(array $input): never
         $stmt->execute([':username' => $username]);
         $user = $stmt->fetch();
 
-        // Check password: standard bcrypt verify OR fallback for demo seed accounts OR plaintext
-        $passwordMatches = false;
-        if ($user) {
-            if (password_verify($password, $user['password'])) {
-                $passwordMatches = true;
-            } elseif ($user['password'] === $password) {
-                $passwordMatches = true;
-            } elseif ($username === 'admin' && $password === 'admin123') {
-                $passwordMatches = true;
-            } elseif ($username === 'student' && $password === 'student123') {
-                $passwordMatches = true;
-            }
-        }
-
-        if (!$user || !$passwordMatches) {
+        // Verify password strictly using bcrypt hash
+        if (!$user || !password_verify($password, $user['password'])) {
             jsonResponse(false, null, 'Invalid username or password.', 401);
         }
 
-        // If matched via fallback, automatically update database with valid native bcrypt hash
-        if (!password_verify($password, $user['password'])) {
-            try {
-                $nativeHash = password_hash($password, PASSWORD_BCRYPT);
-                $updateStmt = $pdo->prepare("UPDATE users SET password = :pwd WHERE id = :id");
-                $updateStmt->execute([':pwd' => $nativeHash, ':id' => $user['id']]);
-            } catch (\Throwable $t) {
-                // Ignore hash update failure, user is authenticated anyway
-            }
-        }
+        session_regenerate_id(true);
 
         // Set session data
         $_SESSION['user_id']    = (int) $user['id'];

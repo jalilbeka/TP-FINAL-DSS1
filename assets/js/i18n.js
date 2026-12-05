@@ -25,6 +25,8 @@ const translations = {
     'auth.error_credentials': 'Invalid username or password',
     'auth.error_exists': 'Username already exists',
     'auth.register_success': 'Account created successfully',
+    'auth.show_password': 'Show password',
+    'auth.hide_password': 'Hide password',
 
     /* Navigation */
     'nav.dashboard': 'Dashboard',
@@ -40,6 +42,18 @@ const translations = {
     'header.role_admin': 'Admin',
     'header.role_student': 'Student',
 
+    /* Simon's Decision-Making Process */
+    'simon.title': "Simon's Decision-Making Process",
+    'simon.subtitle': 'Structured 4-phase orientation workflow (DSS supports, never replaces, the decision-maker)',
+    'simon.phase1': '1. Intelligence',
+    'simon.phase1_desc': 'Explore student profile & available specializations (P1–P4)',
+    'simon.phase2': '2. Design',
+    'simon.phase2_desc': 'Define criteria, weights (∑w = 1.00) & score matrix (1–10)',
+    'simon.phase3': '3. Choice',
+    'simon.phase3_desc': 'Run WSM ranking & test "What-If" weight sensitivity',
+    'simon.phase4': '4. Review',
+    'simon.phase4_desc': 'Inspect transparent breakdown & make your final choice',
+
     /* Dashboard */
     'dashboard.title': 'Dashboard Overview',
     'dashboard.total_students': 'Total Students',
@@ -50,6 +64,10 @@ const translations = {
     'dashboard.welcome': 'Welcome back',
     'dashboard.evaluations_done': 'Evaluations Completed',
     'dashboard.avg_score': 'Average Score',
+    'dashboard.arch_title': '3-Component DSS Architecture',
+    'dashboard.arch_info': 'Information Base: MySQL relational store (students, specializations, criteria, evaluations)',
+    'dashboard.arch_model': 'Model Base: Decoupled WSM Engine (normalization, weighting, ranking & tie detection)',
+    'dashboard.arch_hmi': 'HMI: Interactive dashboards, transparent matrix & What-If simulation',
 
     /* Students */
     'students.title': 'Students Management',
@@ -70,25 +88,31 @@ const translations = {
     'specs.add': 'Add Specialization',
     'specs.id': 'ID',
     'specs.name': 'Name',
+    'specs.name_en': 'Name (English)',
+    'specs.name_fr': 'Name (French)',
     'specs.code': 'Code',
     'specs.description': 'Description',
+    'specs.desc_en': 'Description (English)',
+    'specs.desc_fr': 'Description (French)',
     'specs.actions': 'Actions',
     'specs.edit': 'Edit Specialization',
     'specs.delete_confirm': 'Are you sure you want to delete this specialization?',
     'specs.ai': 'Artificial Intelligence',
     'specs.cybersecurity': 'Cybersecurity',
     'specs.data_science': 'Data Science',
-    'specs.isse': 'ISSE',
+    'specs.isse': 'Information Systems and Software Engineering',
     'specs.ai_desc': 'Machine learning, neural networks, and intelligent systems',
     'specs.cybersecurity_desc': 'Network security, cryptography, and ethical hacking',
     'specs.data_science_desc': 'Data analysis, statistics, and big data technologies',
-    'specs.isse_desc': 'Information Systems and Software Engineering',
+    'specs.isse_desc': 'Software engineering, databases, enterprise systems, and project management',
 
     /* Criteria */
     'criteria.title': 'Criteria Management',
     'criteria.add': 'Add Criterion',
     'criteria.id': 'ID',
     'criteria.name': 'Name',
+    'criteria.name_en': 'Name (English)',
+    'criteria.name_fr': 'Name (French)',
     'criteria.type': 'Type',
     'criteria.weight': 'Weight',
     'criteria.actions': 'Actions',
@@ -98,10 +122,15 @@ const translations = {
     'criteria.minimize': 'Minimize',
     'criteria.programming': 'Programming',
     'criteria.mathematics': 'Mathematics',
-    'criteria.competency': 'Competency Alignment',
+    'criteria.competency': 'Alignment with Student Competencies',
     'criteria.career': 'Career Opportunities',
     'criteria.difficulty': 'Difficulty',
     'criteria.interest': 'Personal Interest',
+    'criteria.weight_sum': 'Total Weight Sum',
+    'criteria.weight_valid': 'Valid (∑w = 1.00)',
+    'criteria.weight_invalid': 'Sum ≠ 1.00 (WSM auto-normalizes weights)',
+    'criteria.normalize_btn': 'Normalize Weights to 1.00',
+    'criteria.normalized_success': 'Criteria weights normalized to 1.00',
 
     /* Evaluations */
     'eval.title': 'Evaluation Matrix',
@@ -109,10 +138,13 @@ const translations = {
     'eval.save': 'Save Evaluations',
     'eval.saving': 'Saving...',
     'eval.saved': 'Evaluations saved successfully',
+    'eval.reset': 'Reset Matrix',
+    'eval.reset_confirm': 'Clear all evaluation scores for this student?',
+    'eval.reset_done': 'Evaluations cleared',
     'eval.error_range': 'Scores must be between 1 and 10',
-    'eval.error_incomplete': 'Please fill all scores',
+    'eval.error_incomplete': 'Please fill all scores (1 to 10)',
     'eval.specialization': 'Specialization',
-    'eval.score_hint': 'Enter scores from 1 (lowest) to 10 (highest)',
+    'eval.score_hint': 'Enter scores from 1 (lowest) to 10 (highest). For Difficulty (Minimize), higher = harder.',
     'eval.no_student': 'Please select a student to evaluate',
     'eval.preview': 'Preview Results',
 
@@ -124,15 +156,37 @@ const translations = {
     'results.score': 'Overall Score',
     'results.normalized': 'Normalized Score',
     'results.recommendation': 'Recommendation',
-    'results.recommended_spec': 'Recommended Specialization',
-    'results.recommended_label': 'Recommended',
-    'results.bar_chart_title': 'Overall Scores by Specialization',
-    'results.radar_chart_title': 'Criteria Comparison',
+    'results.recommended_spec': 'Suggested Specialization (Decision Aid)',
+    'results.recommended_label': 'Top Ranked Option',
+    'results.decision_aid_note': 'Decision Support Principle: This ranking is an objective decision aid based on your evaluations and criterion weights. You remain the final decision-maker.',
+    'results.tie_title': 'Score Tie Detected',
+    'results.tie_first_place': '1st Place Tie Detected — Your Decision Input Needed',
+    'results.tie_desc': 'Multiple specializations achieved the exact same overall score:',
+    'results.tie_advice': 'Try adjusting criterion weights in the What-If simulator below or reflect on your personal priorities to break the tie.',
+    'results.bar_chart_title': 'Overall Scores by Specialization (0–10)',
+    'results.radar_chart_title': 'Raw Criteria Profile Comparison (1–10)',
+    'results.contribution_chart_title': 'Weighted Score Contributions by Criterion',
     'results.no_data': 'No evaluation data available. Complete evaluations first.',
     'results.calculate': 'Calculate Results',
     'results.score_breakdown': 'Score Breakdown',
     'results.weighted_score': 'Weighted Score',
     'results.export_report': 'Print Orientation Dossier',
+    'results.overall_10': 'Overall (/10)',
+    'results.overall_pct': 'Score (%)',
+    'results.matrix_title': 'Transparent Multi-Criteria Evaluation Matrix (No "Black Box")',
+    'results.matrix_subtitle': 'Inspect every step of the Weighted Sum Model: Raw Score (x) → Normalized Value (r) → Weighted Score (w × r) → Total',
+    'results.view_full': 'Full Breakdown (Raw · Norm · Weighted)',
+    'results.view_raw': 'Raw Scores (1–10)',
+    'results.view_normalized': 'Normalized (r)',
+    'results.view_weighted': 'Weighted (w × r)',
+    'results.formula_summary': 'Maximize: r = x / max(x)  |  Minimize: r = min(x) / x  |  Overall: S = ∑ (w′ × r)',
+    'results.whatif_title': '"What-If" Sensitivity Analysis (Interactive Weights)',
+    'results.whatif_subtitle': 'Drag the sliders to simulate different priority weights and see how the ranking updates in real time (does not alter saved database weights).',
+    'results.whatif_reset': 'Reset to Saved Weights',
+    'results.whatif_active': 'Simulation Active',
+    'results.source_server': 'Official Server WSM Calculation',
+    'results.source_whatif': 'Live "What-If" Simulation',
+    'results.weight_auto_norm': 'Weights automatically normalized from ∑w =',
 
     /* Common */
     'common.save': 'Save',
@@ -193,9 +247,11 @@ const translations = {
     'auth.switch_register': "S'inscrire ici",
     'auth.switch_login': 'Se connecter ici',
     'auth.error_empty': 'Veuillez remplir tous les champs',
-    'auth.error_credentials': 'Nom d\'utilisateur ou mot de passe invalide',
+    'auth.error_credentials': "Nom d'utilisateur ou mot de passe invalide",
     'auth.error_exists': "Le nom d'utilisateur existe déjà",
     'auth.register_success': 'Compte créé avec succès',
+    'auth.show_password': 'Afficher le mot de passe',
+    'auth.hide_password': 'Masquer le mot de passe',
 
     /* Navigation */
     'nav.dashboard': 'Tableau de bord',
@@ -211,6 +267,18 @@ const translations = {
     'header.role_admin': 'Admin',
     'header.role_student': 'Étudiant',
 
+    /* Simon's Decision-Making Process */
+    'simon.title': 'Processus Décisionnel de Simon',
+    'simon.subtitle': "Parcours structuré en 4 phases (le SIAD assiste le décideur sans jamais le remplacer)",
+    'simon.phase1': '1. Intelligence',
+    'simon.phase1_desc': 'Explorer le profil étudiant et les spécialités (P1–P4)',
+    'simon.phase2': '2. Conception',
+    'simon.phase2_desc': 'Définir critères, poids (∑w = 1.00) et matrice (1–10)',
+    'simon.phase3': '3. Choix',
+    'simon.phase3_desc': 'Calcul WSM, classement et simulation « Et si… »',
+    'simon.phase4': '4. Évaluation',
+    'simon.phase4_desc': 'Analyser les calculs détaillés et décider en autonomie',
+
     /* Dashboard */
     'dashboard.title': "Vue d'ensemble",
     'dashboard.total_students': 'Total Étudiants',
@@ -221,6 +289,10 @@ const translations = {
     'dashboard.welcome': 'Bienvenue',
     'dashboard.evaluations_done': 'Évaluations complétées',
     'dashboard.avg_score': 'Score moyen',
+    'dashboard.arch_title': 'Architecture SIAD à 3 Composants',
+    'dashboard.arch_info': "Base d'informations : Base relationnelle MySQL (étudiants, spécialités, critères, évaluations)",
+    'dashboard.arch_model': 'Base de modèles : Moteur WSM découplé (normalisation, pondération, classement et détection des ex æquo)',
+    'dashboard.arch_hmi': 'IHM : Tableaux de bord interactifs, matrice transparente et simulation « Et si… »',
 
     /* Students */
     'students.title': 'Gestion des Étudiants',
@@ -241,25 +313,31 @@ const translations = {
     'specs.add': 'Ajouter une Spécialisation',
     'specs.id': 'ID',
     'specs.name': 'Nom',
+    'specs.name_en': 'Nom (Anglais)',
+    'specs.name_fr': 'Nom (Français)',
     'specs.code': 'Code',
     'specs.description': 'Description',
+    'specs.desc_en': 'Description (Anglais)',
+    'specs.desc_fr': 'Description (Français)',
     'specs.actions': 'Actions',
     'specs.edit': 'Modifier la Spécialisation',
     'specs.delete_confirm': 'Êtes-vous sûr de vouloir supprimer cette spécialisation ?',
     'specs.ai': 'Intelligence Artificielle',
     'specs.cybersecurity': 'Cybersécurité',
     'specs.data_science': 'Science des Données',
-    'specs.isse': 'ISSE',
-    'specs.ai_desc': "Apprentissage automatique, réseaux de neurones et systèmes intelligents",
-    'specs.cybersecurity_desc': "Sécurité des réseaux, cryptographie et piratage éthique",
-    'specs.data_science_desc': "Analyse de données, statistiques et technologies big data",
-    'specs.isse_desc': "Systèmes d'Information et Génie Logiciel",
+    'specs.isse': "Ingénierie des Systèmes d'Information et du Logiciel",
+    'specs.ai_desc': 'Apprentissage automatique, réseaux de neurones et systèmes intelligents',
+    'specs.cybersecurity_desc': 'Sécurité des réseaux, cryptographie et piratage éthique',
+    'specs.data_science_desc': 'Analyse de données, statistiques et technologies big data',
+    'specs.isse_desc': "Génie logiciel, bases de données, systèmes d'entreprise et gestion de projet",
 
     /* Criteria */
     'criteria.title': 'Gestion des Critères',
     'criteria.add': 'Ajouter un Critère',
     'criteria.id': 'ID',
     'criteria.name': 'Nom',
+    'criteria.name_en': 'Nom (Anglais)',
+    'criteria.name_fr': 'Nom (Français)',
     'criteria.type': 'Type',
     'criteria.weight': 'Poids',
     'criteria.actions': 'Actions',
@@ -269,10 +347,15 @@ const translations = {
     'criteria.minimize': 'Minimiser',
     'criteria.programming': 'Programmation',
     'criteria.mathematics': 'Mathématiques',
-    'criteria.competency': 'Alignement des Compétences',
+    'criteria.competency': 'Adéquation aux Compétences',
     'criteria.career': 'Opportunités de Carrière',
     'criteria.difficulty': 'Difficulté',
     'criteria.interest': 'Intérêt Personnel',
+    'criteria.weight_sum': 'Somme des Poids',
+    'criteria.weight_valid': 'Valide (∑w = 1.00)',
+    'criteria.weight_invalid': 'Somme ≠ 1.00 (le modèle WSM normalise automatiquement)',
+    'criteria.normalize_btn': 'Normaliser les Poids à 1.00',
+    'criteria.normalized_success': 'Poids des critères normalisés à 1.00',
 
     /* Evaluations */
     'eval.title': "Matrice d'Évaluation",
@@ -280,10 +363,13 @@ const translations = {
     'eval.save': 'Enregistrer les Évaluations',
     'eval.saving': 'Enregistrement...',
     'eval.saved': 'Évaluations enregistrées avec succès',
+    'eval.reset': 'Réinitialiser la Matrice',
+    'eval.reset_confirm': 'Effacer toutes les notes de cet étudiant ?',
+    'eval.reset_done': 'Évaluations effacées',
     'eval.error_range': 'Les scores doivent être entre 1 et 10',
-    'eval.error_incomplete': 'Veuillez remplir tous les scores',
+    'eval.error_incomplete': 'Veuillez remplir tous les scores (1 à 10)',
     'eval.specialization': 'Spécialisation',
-    'eval.score_hint': 'Entrez des scores de 1 (plus bas) à 10 (plus haut)',
+    'eval.score_hint': 'Entrez des scores de 1 (plus bas) à 10 (plus haut). Pour Difficulté (Minimiser), plus haut = plus difficile.',
     'eval.no_student': 'Veuillez sélectionner un étudiant à évaluer',
     'eval.preview': 'Aperçu des Résultats',
 
@@ -295,15 +381,37 @@ const translations = {
     'results.score': 'Score Global',
     'results.normalized': 'Score Normalisé',
     'results.recommendation': 'Recommandation',
-    'results.recommended_spec': 'Spécialisation Recommandée',
-    'results.recommended_label': 'Recommandé',
-    'results.bar_chart_title': 'Scores globaux par Spécialisation',
-    'results.radar_chart_title': 'Comparaison des Critères',
+    'results.recommended_spec': "Option Suggérée (Aide à la Décision)",
+    'results.recommended_label': 'Meilleure Option Classée',
+    'results.decision_aid_note': "Principe d'Aide à la Décision : Ce classement est un outil d'orientation objectif basé sur vos notes et poids. Vous restez seul décideur de votre choix final.",
+    'results.tie_title': 'Égalité de Scores Détectée',
+    'results.tie_first_place': 'Égalité en 1ère Place — Arbitrage Requis',
+    'results.tie_desc': 'Plusieurs spécialisations ont obtenu exactement le même score global :',
+    'results.tie_advice': 'Ajustez les curseurs de poids dans la simulation « Et si… » ci-dessous ou appuyez-vous sur vos priorités personnelles pour départager.',
+    'results.bar_chart_title': 'Scores Globaux par Spécialisation (0–10)',
+    'results.radar_chart_title': 'Comparaison des Critères Bruts (1–10)',
+    'results.contribution_chart_title': 'Contributions Pondérées par Critère',
     'results.no_data': "Aucune donnée d'évaluation disponible. Complétez d'abord les évaluations.",
     'results.calculate': 'Calculer les Résultats',
     'results.score_breakdown': 'Détail des Scores',
     'results.weighted_score': 'Score Pondéré',
     'results.export_report': "Imprimer le Dossier d'Orientation",
+    'results.overall_10': 'Global (/10)',
+    'results.overall_pct': 'Score (%)',
+    'results.matrix_title': 'Matrice Multicritère Transparente (Sans « Boîte Noire »)',
+    'results.matrix_subtitle': 'Visualisez chaque étape du calcul WSM : Note Brute (x) → Valeur Normalisée (r) → Note Pondérée (w × r) → Total',
+    'results.view_full': 'Détail Complet (Brut · Norm · Pondéré)',
+    'results.view_raw': 'Notes Brutes (1–10)',
+    'results.view_normalized': 'Normalisées (r)',
+    'results.view_weighted': 'Pondérées (w × r)',
+    'results.formula_summary': 'Maximiser : r = x / max(x)  |  Minimiser : r = min(x) / x  |  Score : S = ∑ (w′ × r)',
+    'results.whatif_title': 'Analyse de Sensibilité « Et si… » (Poids Interactifs)',
+    'results.whatif_subtitle': 'Déplacez les curseurs pour simuler d’autres priorités et observer le classement évoluer en direct (sans modifier la base de données).',
+    'results.whatif_reset': 'Réinitialiser aux Poids Enregistrés',
+    'results.whatif_active': 'Simulation Active',
+    'results.source_server': 'Calcul Officiel Serveur (WSM)',
+    'results.source_whatif': 'Simulation « Et si… » en Direct',
+    'results.weight_auto_norm': 'Poids normalisés automatiquement depuis ∑w =',
 
     /* Common */
     'common.save': 'Enregistrer',
@@ -348,19 +456,10 @@ const translations = {
 
 let currentLanguage = localStorage.getItem('dss_lang') || 'en';
 
-/**
- * Get a translated string by key.
- * @param {string} key  Dot-notation key (e.g. 'auth.login')
- * @returns {string}
- */
 function t(key) {
   return translations[currentLanguage]?.[key] ?? translations['en']?.[key] ?? key;
 }
 
-/**
- * Set the active language and persist to localStorage.
- * @param {'en'|'fr'} lang
- */
 function setLanguage(lang) {
   if (!translations[lang]) return;
   currentLanguage = lang;
@@ -368,18 +467,10 @@ function setLanguage(lang) {
   applyTranslations();
 }
 
-/**
- * @returns {'en'|'fr'}
- */
 function getCurrentLanguage() {
   return currentLanguage;
 }
 
-/**
- * Walk the DOM and update every element carrying a `data-i18n` attribute.
- * Supports `data-i18n-placeholder` for input placeholders and
- * `data-i18n-title` for title attributes.
- */
 function applyTranslations() {
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
@@ -404,5 +495,4 @@ function applyTranslations() {
   }
 }
 
-// Make available globally
 window.i18n = { t, setLanguage, getCurrentLanguage, applyTranslations };

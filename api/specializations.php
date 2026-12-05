@@ -156,6 +156,12 @@ function handleUpdate(array $input): never
 
     try {
         $pdo  = Database::getConnection();
+        $checkStmt = $pdo->prepare("SELECT id FROM specializations WHERE id = :id");
+        $checkStmt->execute([':id' => (int) $id]);
+        if (!$checkStmt->fetch()) {
+            jsonResponse(false, null, 'Specialization not found.', 404);
+        }
+
         $stmt = $pdo->prepare(
             "UPDATE specializations
              SET code = :code, name_en = :name_en, name_fr = :name_fr,
@@ -170,10 +176,6 @@ function handleUpdate(array $input): never
             ':description_en' => $descriptionEn,
             ':description_fr' => $descriptionFr,
         ]);
-
-        if ($stmt->rowCount() === 0) {
-            jsonResponse(false, null, 'Specialization not found or no changes made.', 404);
-        }
 
         jsonResponse(true, [
             'id'             => (int) $id,

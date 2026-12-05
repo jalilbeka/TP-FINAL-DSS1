@@ -31,10 +31,10 @@ function validateRegistration(username, password, email, fullname) {
         };
     }
 
-    if (password.length < 8) {
+    if (password.length < 6) {
         return {
             valid: false,
-            message: 'Password must contain at least 8 characters.'
+            message: 'Password must contain at least 6 characters.'
         };
     }
 

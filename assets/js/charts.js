@@ -89,8 +89,12 @@ function renderBarChart(container, data) {
           cornerRadius: 8,
           padding: 12,
           callbacks: {
+            title(items) {
+              const idx = items[0]?.dataIndex ?? 0;
+              return data.fullLabels?.[idx] || items[0]?.label || '';
+            },
             label(ctx) {
-              return `${i18n.t('results.score')}: ${ctx.parsed.y.toFixed(4)}`;
+              return `${i18n.t('results.score')}: ${ctx.parsed.y.toFixed(2)} / 10`;
             },
           },
         },
@@ -102,7 +106,9 @@ function renderBarChart(container, data) {
           },
           ticks: {
             color: theme.textSecondary,
-            font: { family: "'Inter'", size: 12, weight: 500 },
+            font: { family: "'Inter'", size: 11, weight: 500 },
+            maxRotation: 20,
+            minRotation: 0,
           },
           border: {
             color: theme.borderDefault,
@@ -110,7 +116,7 @@ function renderBarChart(container, data) {
         },
         y: {
           beginAtZero: true,
-          max: 1,
+          max: 10,
           grid: {
             color: theme.borderDefault + '40',
             drawBorder: false,
@@ -118,7 +124,7 @@ function renderBarChart(container, data) {
           ticks: {
             color: theme.textMuted,
             font: { family: "'JetBrains Mono'", size: 11 },
-            stepSize: 0.2,
+            stepSize: 2,
           },
           border: {
             display: false,
@@ -214,6 +220,95 @@ function renderRadarChart(container, data) {
 }
 
 /**
+ * Render a horizontal stacked bar chart showing each criterion's weighted contribution
+ * to each specialization's overall score (Explainability / No Black Box).
+ *
+ * @param {string|HTMLElement} container
+ * @param {Object} data - { labels: string[], datasets: [{ label, values }] }
+ */
+function renderWeightedContributionChart(container, data) {
+  const canvas = typeof container === 'string' ? document.getElementById(container) : container;
+  if (!canvas) return;
+
+  destroyChart('contribution');
+
+  const palette = ['#6366f1', '#06b6d4', '#10b981', '#f59e0b', '#ef4444', '#ec4899', '#8b5cf6', '#14b8a6'];
+  const theme = getThemeColors();
+
+  const datasets = data.datasets.map((ds, i) => ({
+    label: ds.label,
+    data: ds.values,
+    backgroundColor: palette[i % palette.length] + 'cc',
+    borderColor: palette[i % palette.length],
+    borderWidth: 1,
+    borderRadius: 3,
+  }));
+
+  const ctx = canvas.getContext('2d');
+  chartInstances['contribution'] = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: data.labels,
+      datasets,
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: true,
+      animation: { duration: 250 },
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            color: theme.textSecondary,
+            font: { family: "'Inter'", size: 11 },
+            padding: 12,
+            usePointStyle: true,
+            pointStyle: 'rectRounded',
+          },
+        },
+        tooltip: {
+          backgroundColor: theme.bgSecondary,
+          titleColor: theme.textPrimary,
+          bodyColor: theme.textSecondary,
+          borderColor: theme.borderDefault,
+          borderWidth: 1,
+          cornerRadius: 8,
+          padding: 10,
+          callbacks: {
+            label(ctx) {
+              return `${ctx.dataset.label}: +${Number(ctx.parsed.x).toFixed(3)} / 10`;
+            },
+          },
+        },
+      },
+      scales: {
+        x: {
+          stacked: true,
+          beginAtZero: true,
+          max: 10,
+          grid: { color: theme.borderDefault + '40' },
+          ticks: {
+            color: theme.textMuted,
+            font: { family: "'JetBrains Mono'", size: 11 },
+          },
+          border: { color: theme.borderDefault },
+        },
+        y: {
+          stacked: true,
+          grid: { display: false },
+          ticks: {
+            color: theme.textSecondary,
+            font: { family: "'Inter'", size: 11, weight: 500 },
+          },
+          border: { display: false },
+        },
+      },
+    },
+  });
+}
+
+/**
  * Re-render all existing charts (e.g. on theme change).
  */
 function refreshCharts() {
@@ -223,4 +318,4 @@ function refreshCharts() {
 }
 
 // Make available globally
-window.charts = { renderBarChart, renderRadarChart, refreshCharts, destroyChart };
+window.charts = { renderBarChart, renderRadarChart, renderWeightedContributionChart, refreshCharts, destroyChart };

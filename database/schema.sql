@@ -135,8 +135,8 @@ CREATE INDEX `idx_students_user` ON `students` (`user_id`);
 
 -- Users
 INSERT INTO `users` (`id`, `username`, `email`, `password`, `role`) VALUES
-(1, 'admin', 'admin@dss-university.com', '$2y$10$wT/0D0jP3Ff.g5fJt6/Q/.lE6QxJ2uO/vYc6h5yKj5o8p5u1b9q5q', 'admin'),
-(2, 'student', 'ahmed.benali@student.dss-university.com', '$2y$10$e0MYzXyjpJS7Pd0RVvHwHeFjkn8WBG3ec6Le5H5wQjZk27l6G7kuy', 'student')
+(1, 'admin', 'admin@dss-university.com', '$2y$12$iDZmXn0p0pQpa/sI4w1NmebeCxIo/jnRc3wfEVmenIpAok1BKPg8O', 'admin'),
+(2, 'student', 'ahmed.benali@student.dss-university.com', '$2y$12$8vuZKgsnEBLNZhUeMtixyuC3eRWieSawIBbOHY/UzE3PZPXsgpNVW', 'student')
 ON DUPLICATE KEY UPDATE `username`=`username`;
 
 -- Students
@@ -154,9 +154,9 @@ ON DUPLICATE KEY UPDATE `code`=`code`;
 
 -- Criteria (From Project Brief with weights summing to 1.00)
 INSERT INTO `criteria` (`id`, `name_en`, `name_fr`, `type`, `weight`) VALUES
-(1, 'Programming Skills', 'Compétences en Programmation', 'maximize', 0.20),
+(1, 'Programming', 'Programmation', 'maximize', 0.20),
 (2, 'Mathematics', 'Mathématiques', 'maximize', 0.15),
-(3, 'Competency Alignment', 'Alignement des Compétences', 'maximize', 0.20),
+(3, 'Alignment with Student Competencies', 'Adéquation aux Compétences', 'maximize', 0.20),
 (4, 'Career Opportunities', 'Opportunités de Carrière', 'maximize', 0.20),
 (5, 'Difficulty', 'Difficulté', 'minimize', 0.10),
 (6, 'Personal Interest', 'Intérêt Personnel', 'maximize', 0.15)
